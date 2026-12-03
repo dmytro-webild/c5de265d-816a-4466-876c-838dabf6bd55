@@ -8,7 +8,7 @@ import { Calendar, MessageSquare, Mail, CheckCircle2, AlertCircle, ExternalLink,
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { MECLIN_CONFIG } from "@/config/meclin";
 import TiltCard from "@/components/ui/TiltCard";
-import { CAL_LINK, embedCalInline } from "@/utils/cal";
+import { CAL_LINK, embedCalInline, openCalModal } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -188,7 +188,7 @@ const ContactArchWindow = ({
         <span>Direct Access · Dubai &amp; UAE</span>
       </div>
 
-      <h2 aria-label={title} className="font-archivo text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#f4f4f4] leading-[0.98]">
+      <h2 aria-label={title} className="font-archivo text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-[#f4f4f4] leading-tight max-w-lg">
         {words.map((word, i) => (
           <Fragment key={i}>
             <motion.div
@@ -312,17 +312,19 @@ const ContactArchWindow = ({
               {/* TAB 1: CALENDAR EMBED */}
               {activeTab === "calendar" && (
                 <div className="flex flex-col space-y-4 font-mono">
-                  <div className="flex items-center justify-between text-xs text-[#6f6f6f]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6f6f6f]">
                     <span>Select an available 15-minute time slot:</span>
-                    <a
-                      href={`https://cal.com/${CAL_LINK}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#f4f4f4] hover:underline"
+                    <button
+                      type="button"
+                      onClick={() => openCalModal()}
+                      data-cal-link={CAL_LINK}
+                      data-cal-namespace="secret"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs text-[#f4f4f4] hover:bg-white hover:text-[#111111] transition-colors cursor-pointer font-mono uppercase"
                     >
-                      <span>Open in new tab</span>
+                      <Calendar className="h-3.5 w-3.5" />
+                      <span>Book via Modal</span>
                       <ExternalLink className="h-3 w-3" />
-                    </a>
+                    </button>
                   </div>
 
                   <div className="relative min-h-[580px] w-full rounded-xl border border-white/18 bg-[#000000] overflow-hidden">
