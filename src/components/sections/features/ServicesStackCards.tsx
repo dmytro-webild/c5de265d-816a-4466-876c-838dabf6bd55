@@ -36,32 +36,32 @@ type ServicesStackCardsProps = {
 
 const defaultItems: Service[] = [
   {
-    title: "Conversion-Focused Design",
-    description: "Layouts built around one goal: turning visitors into bookings and calls.",
-    tags: ["Custom Design", "Mobile First", "High Conversion"],
-    imageSrc: "https://img.b2bpic.net/free-photo/homepage-seen-laptop-screen_23-2149416722.jpg",
-    imageAlt: "Homepage seen on laptop screen"
+    title: "Custom & Mobile Design",
+    description: "Tailored visual design and mobile-friendly layouts built for fast-loading performance on all smartphones.",
+    tags: ["Custom Design", "Mobile First", "Fast Loading"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707602-d34k2nkf.png",
+    imageAlt: "Custom & Mobile Design preview"
   },
   {
     title: "Local Search & Discovery",
-    description: "Search setup, Google Maps directions, direct links to Google reviews.",
-    tags: ["GOOGLE MAPS", "SEARCH SETUP", "REVIEWS LINK"],
-    imageSrc: "https://img.b2bpic.net/free-photo/map-pin-location-direction-position-graphic_53876-120739.jpg",
-    imageAlt: "Map Pin Location Direction Position Graphic"
+    description: "Basic search setup, Google Maps directions, and direct links to your existing Google customer reviews.",
+    tags: ["Google Maps", "Basic Search Setup", "Reviews Link"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707604-t1xo9j3g.png",
+    imageAlt: "Local Search & Discovery preview"
   },
   {
     title: "Direct Conversion Actions",
-    description: "Click-to-call, WhatsApp, booking forms on every page.",
-    tags: ["Click-to-Call", "WhatsApp", "Booking Forms"],
-    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-sportswear-sitting-indoors-looking-smartphone-before-workout_93675-133616.jpg",
-    imageAlt: "Beautiful young woman in sportswear sitting indoors and looking at smartphone before workout"
+    description: "Prominent WhatsApp chat buttons, tap-to-call actions, and connections to booking or ordering platforms where suitable.",
+    tags: ["WhatsApp", "Tap-To-Call", "Bookings"],
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707605-j93icawq.png",
+    imageAlt: "Direct Conversion Actions preview"
   },
   {
     title: "Launch & Support",
     description: "Fast delivery, hosting setup, ongoing small updates.",
     tags: ["Fast Delivery", "Hosting Setup", "Ongoing Support"],
     imageSrc: "https://img.b2bpic.net/free-photo/young-asia-freelance-creative-designer-programer-focus-working-hand-using-pen-with-tablet-thinking-concentrate-working-late-home-overtime-night-low-light-ambient-living-room-with-city-bokeh_609648-2604.jpg",
-    imageAlt: "Young Asia freelance creative designer programer focus working hand using pen with tablet thinking concentrate working l"
+    imageAlt: "Launch & Support"
   }
 ];
 
@@ -127,7 +127,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
                       loading="lazy"
                       decoding="async"
                       variants={{ hidden: { scale: 1.12 }, shown: { scale: 1, transition: { duration: kit.slow, ease: kit.ease, delay: 0.15 } } }}
-                      className="absolute inset-0 h-full w-full object-cover grayscale contrast-125"
+                      className="absolute inset-0 h-full w-full object-cover object-center grayscale contrast-125"
                     />
                   </motion.div>
                 </div>
