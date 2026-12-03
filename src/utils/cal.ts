@@ -7,7 +7,9 @@ export type CalFunction = {
 
 declare global {
   interface Window {
-    Cal?: CalFunction;
+    Cal?: CalFunction & {
+      ns?: Record<string, CalFunction>;
+    };
   }
 }
 
@@ -56,7 +58,7 @@ export function initCal(): void {
 
       C.Cal = calImpl;
     }
-  })(window, "https://app.cal.com/embed/embed.js", "cal");
+  })(window, "https://app.cal.com/embed/embed.js", "init");
 
   if (window.Cal) {
     window.Cal("init", CAL_NAMESPACE, { origin: "https://cal.com" });
