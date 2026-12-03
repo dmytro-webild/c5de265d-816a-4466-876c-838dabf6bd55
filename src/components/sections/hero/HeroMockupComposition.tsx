@@ -136,7 +136,7 @@ export default function HeroMockupComposition({
 
               {/* Floating Dark Glass Brand Plate in Front */}
               <div className="absolute top-4 right-4 bg-black/80 backdrop-blur-md border border-white/20 text-[#f4f4f4] px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-3 select-none pointer-events-none">
-                <div className="w-6 h-6 rounded bg-white text-black font-archivo font-black text-xs flex items-center justify-center">M</div>
+                <img src="https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796322566533-6igppujp.png" alt="MECLIN logo" className="w-6 h-6 rounded object-cover" />
                 <div>
                   <div className="font-archivo font-extrabold text-sm tracking-wider uppercase leading-none">MECLIN</div>
                   <div className="text-[9px] font-mono text-[#888888] uppercase tracking-widest">DUBAI STUDIO</div>

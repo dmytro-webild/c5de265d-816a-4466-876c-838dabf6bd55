@@ -32,6 +32,7 @@ const DEFAULT_ITEMS: NavItem[] = [
 
 const NavbarCrossMenu = ({
   brand = "MECLIN",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796322566533-6igppujp.png",
   navItems = DEFAULT_ITEMS,
   contactLabel = "customerservice@meclin.store",
   contactHref = "mailto:customerservice@meclin.store",
@@ -74,7 +75,11 @@ const NavbarCrossMenu = ({
             className={`flex items-center gap-2.5 transition-colors duration-500 ${open ? "text-[#f4f4f4]" : "text-[#111111]"}`}
           >
             <motion.div {...intro(0)} className="flex items-center gap-2 bg-[#dadada]/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/15 shadow-sm">
-              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#111111] text-[#dadada] font-archivo font-black text-[10px]">M</span>
+              {logoSrc ? (
+                <img src={logoSrc} alt={`${brand} logo`} className="w-5 h-5 rounded-sm object-cover" />
+              ) : (
+                <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#111111] text-[#dadada] font-archivo font-black text-[10px]">M</span>
+              )}
               <span className="font-archivo font-extrabold text-base tracking-tighter uppercase">{brand}</span>
             </motion.div>
           </a>
