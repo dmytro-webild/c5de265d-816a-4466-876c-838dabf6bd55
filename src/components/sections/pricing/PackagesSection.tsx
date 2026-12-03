@@ -1,8 +1,11 @@
+"use client";
+
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Sparkles, Clock, Calendar } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import TiltCard from "@/components/ui/TiltCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -22,9 +25,9 @@ export type PackageTier = {
 
 const defaultTiers: PackageTier[] = [
   {
-    name: "Essential Single-Page",
-    price: "Get a quote",
-    currency: "in AED",
+    name: "Starter Web Presence",
+    price: "2,500",
+    currency: "AED",
     period: "Fixed scope quote",
     description: "Ideal for local cafes, repair shops, and single-location service businesses needing a crisp online presence fast.",
     delivery: "1 to 2 Weeks",
@@ -38,14 +41,14 @@ const defaultTiers: PackageTier[] = [
       "Mobile speed & touch optimization",
       "Full client handover guide"
     ],
-    ctaText: "Get a quote in AED",
+    ctaText: "Book Free Review Call",
     ctaHref: "#contact-arch-window"
   },
   {
-    name: "Standard Multi-Page",
-    badge: "Recommended",
-    price: "Get a quote",
-    currency: "in AED",
+    name: "Growth Business Suite",
+    badge: "Most Popular",
+    price: "4,500",
+    currency: "AED",
     period: "Fixed scope quote",
     description: "Our complete business build for restaurants, salons, and clinics looking for maximum local customer conversion.",
     delivery: "2 to 3 Weeks",
@@ -60,13 +63,13 @@ const defaultTiers: PackageTier[] = [
       "Complete editing handover session",
       "1 month post-launch support included"
     ],
-    ctaText: "Get a quote in AED",
+    ctaText: "Book Free Review Call",
     ctaHref: "#contact-arch-window"
   },
   {
-    name: "Custom Business Suite",
-    price: "Get a quote",
-    currency: "in AED",
+    name: "Custom Studio Build",
+    price: "7,500+",
+    currency: "AED",
     period: "Tailored scope quote",
     description: "For multi-location brands, high-volume dining venues, and businesses requiring dual language (English & Arabic) setup.",
     delivery: "3 to 4 Weeks",
@@ -80,7 +83,7 @@ const defaultTiers: PackageTier[] = [
       "Dedicated WhatsApp account setup",
       "Priority launch & team handover"
     ],
-    ctaText: "Get a quote in AED",
+    ctaText: "Book Free Review Call",
     ctaHref: "#contact-arch-window"
   }
 ];
@@ -107,30 +110,32 @@ export default function PackagesSection({
   const kit = useKitMotion();
 
   const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: "1.5rem" },
-    whileInView: { opacity: 1, y: 0 },
+    initial: reduce ? false : { opacity: 0, y: "1.75rem", scale: 0.95 },
+    whileInView: { opacity: 1, y: 0, scale: 1 },
     viewport: { once: true, margin: "0px 0px -10% 0px" },
     transition: { duration: kit.base, ease: kit.ease, delay }
   });
 
   return (
     <section
+      id="packages"
       aria-label={ariaLabel ?? title}
-      className={cn("relative bg-background py-[var(--section-space)] text-foreground border-b border-border", className)}
+      className={cn("relative bg-[#000000] py-20 lg:py-28 text-[#f4f4f4] border-b border-white/20", className)}
     >
       <div className="mx-auto w-[var(--container)]">
         {/* Header */}
-        <div className="mb-[clamp(2.5rem,5vw,4rem)] text-center max-w-3xl mx-auto">
+        <div className="mb-16 text-center max-w-3xl mx-auto">
           <motion.h2
             {...rise(0.08)}
-            className="text-[length:var(--text-h1)] font-normal leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-balance"
+            className="font-archivo text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#f4f4f4]"
           >
             {title}
           </motion.h2>
+
           {description && (
             <motion.p
               {...rise(0.16)}
-              className="mt-4 text-[length:var(--text-body-lg)] text-muted-foreground text-balance"
+              className="mt-4 text-base sm:text-lg text-[#6f6f6f] leading-relaxed max-w-2xl mx-auto"
             >
               {description}
             </motion.p>
@@ -139,91 +144,99 @@ export default function PackagesSection({
 
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-12">
-          {tiers.map((tier, index) => (
-            <motion.div
-              key={index}
-              {...rise(0.1 + index * 0.08)}
-              className={cn(
-                "relative flex flex-col justify-between rounded-[var(--radius-card)] p-6 md:p-8 transition-all duration-300",
-                tier.popular
-                  ? "bg-deep text-deep-foreground shadow-2xl ring-2 ring-accent scale-[1.02]"
-                  : "bg-card text-foreground border border-border"
-              )}
-            >
-              {tier.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1 text-xs font-mono font-bold text-accent-foreground shadow-md">
-                  <Sparkles className="size-3.5" />
-                  <span>{tier.badge ?? "Most Popular"}</span>
-                </div>
-              )}
+          {tiers.map((tier, index) => {
+            const isFeatured = tier.popular;
 
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <h3 className="text-[length:var(--text-h3)] font-medium leading-tight">
-                    {tier.name}
-                  </h3>
-                  {!tier.popular && tier.badge && (
-                    <span className="rounded-full bg-background/80 border border-border px-3 py-1 text-xs font-mono text-muted-foreground">
-                      {tier.badge}
-                    </span>
-                  )}
-                </div>
+            return (
+              <motion.div
+                key={index}
+                {...rise(0.1 + index * 0.08)}
+              >
+                <TiltCard maxTilt={8} className="h-full rounded-2xl">
+                  <div
+                    className={cn(
+                      "relative flex flex-col justify-between rounded-2xl p-6 md:p-8 transition-all duration-300 border h-full",
+                      isFeatured
+                        ? "bg-[#d6d6d6] text-[#111111] border-black/20 shadow-2xl scale-[1.02]"
+                        : index === 0
+                        ? "bg-[#1c1c1c] text-[#f4f4f4] border-white/18"
+                        : "bg-[#262626] text-[#f4f4f4] border-white/20"
+                    )}
+                  >
+                    {isFeatured && (
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-[#111111] text-[#f4f4f4] px-4 py-1 text-xs font-mono font-bold uppercase tracking-wider shadow-md">
+                        <Sparkles className="size-3.5 text-white" />
+                        <span>{tier.badge ?? "Most Popular"}</span>
+                      </div>
+                    )}
 
-                <p className={cn("text-xs leading-relaxed mb-6", tier.popular ? "text-deep-foreground/80" : "text-muted-foreground")}>
-                  {tier.description}
-                </p>
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-4">
+                        <h3 className="font-archivo text-xl font-bold uppercase tracking-tight">
+                          {tier.name}
+                        </h3>
+                      </div>
 
-                {/* Price Display */}
-                <div className="mb-6 pb-6 border-b border-current/15">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-xs font-mono font-semibold opacity-75">{tier.currency}</span>
-                    <span className="text-4xl md:text-5xl font-bold font-mono tracking-tight">{tier.price}</span>
+                      <p className={cn("text-xs font-mono leading-relaxed mb-6", isFeatured ? "text-[#333333]" : "text-[#6f6f6f]")}>
+                        {tier.description}
+                      </p>
+
+                      {/* Price Display */}
+                      <div className={cn("mb-6 pb-6 border-b", isFeatured ? "border-black/15" : "border-white/15")}>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-3xl sm:text-4xl font-extrabold font-archivo tracking-tight">{tier.price}</span>
+                          <span className="text-xs font-mono font-bold uppercase">{tier.currency}</span>
+                        </div>
+                        <div className={cn("flex items-center gap-3 mt-2 text-xs font-mono", isFeatured ? "text-[#333333]" : "text-[#6f6f6f]")}>
+                          <span>{tier.period}</span>
+                          <span>•</span>
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="size-3" />
+                            {tier.delivery}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Feature List */}
+                      <ul className="space-y-3 mb-8 text-xs font-mono">
+                        {tier.features.map((feature, fIdx) => (
+                          <li key={fIdx} className="flex items-start gap-2.5">
+                            <Check className={cn("size-4 shrink-0 mt-0.5", isFeatured ? "text-[#111111]" : "text-white")} />
+                            <span className="leading-snug">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Action Button */}
+                    <div>
+                      <a
+                        href={tier.ctaHref}
+                        className={cn(
+                          "w-full text-center justify-center py-3.5 text-xs font-mono uppercase tracking-wider transition-all rounded-full font-bold flex items-center gap-2",
+                          isFeatured
+                            ? "bg-[#111111] text-white hover:bg-[#333333]"
+                            : "bg-white text-black hover:bg-[#dadada]"
+                        )}
+                      >
+                        {tier.ctaText}
+                      </a>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-4 mt-2 text-xs font-mono opacity-80">
-                    <span>{tier.period}</span>
-                    <span>•</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="size-3" />
-                      {tier.delivery}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Feature List */}
-                <ul className="space-y-3 mb-8 text-xs font-mono">
-                  {tier.features.map((feature, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-2.5">
-                      <Check className={cn("size-4 shrink-0 mt-0.5", tier.popular ? "text-accent" : "text-emerald-600")} />
-                      <span className="leading-snug">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action Button */}
-              <div>
-                <a
-                  href={tier.ctaHref}
-                  className={cn(
-                    "w-full btn-primary text-center justify-center py-3.5 text-xs font-mono uppercase tracking-wider transition-transform active:scale-98",
-                    tier.popular ? "bg-accent text-accent-foreground hover:bg-accent/90" : ""
-                  )}
-                >
-                  {tier.ctaText}
-                </a>
-              </div>
-            </motion.div>
-          ))}
+                </TiltCard>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Scope Confirmation Disclaimer */}
         <motion.div
           {...rise(0.3)}
-          className="rounded-2xl bg-tint-1/40 border border-border p-5 text-center max-w-2xl mx-auto"
+          className="rounded-2xl bg-[#1c1c1c] border border-white/18 p-5 text-center max-w-2xl mx-auto"
         >
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-foreground">
-            <Calendar className="size-4 text-accent-foreground" />
-            <span>{scopeDisclaimer}</span>
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#6f6f6f]">
+            <Calendar className="size-4 text-white" />
+            <span className="text-[#f4f4f4]">{scopeDisclaimer}</span>
           </div>
         </motion.div>
       </div>

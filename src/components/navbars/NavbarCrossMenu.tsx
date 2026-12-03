@@ -22,15 +22,15 @@ type NavbarCrossMenuProps = {
 };
 
 const DEFAULT_ITEMS: NavItem[] = [
-  { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Work", href: "#interactive-portfolio" },
+  { name: "Services", href: "#services" },
+  { name: "Process", href: "#process-mask-steps" },
+  { name: "Pricing", href: "#packages" },
+  { name: "FAQ", href: "#faq" },
 ];
 
 const NavbarCrossMenu = ({
-  brand = "Studio",
-  logoSrc,
-  monogram,
+  brand = "MECLIN",
   navItems = DEFAULT_ITEMS,
   contactLabel = "customerservice@meclin.store",
   contactHref = "mailto:customerservice@meclin.store",
@@ -47,7 +47,6 @@ const NavbarCrossMenu = ({
   const menuRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
-  const glyph = monogram ?? (Array.from(brand)[0] ?? "").toLowerCase();
 
   const rise = (delay: number) =>
     reduce
@@ -62,33 +61,30 @@ const NavbarCrossMenu = ({
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[80] bg-[#FAF9F5] border-b border-[#E5E2D9] transition-colors duration-300">
+      <header className="fixed top-0 inset-x-0 z-[80] bg-[#dadada]/90 backdrop-blur-md border-b border-black/15 transition-colors duration-300">
         <div className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between">
           <a
             ref={logoRef}
             href="#"
             aria-label={brand}
             data-nav-chrome
-            className={`flex items-center transition-colors duration-500 ${open ? "text-background" : "text-[#1B1D1A]"}`}
+            className={`flex items-center gap-2.5 transition-colors duration-500 ${open ? "text-[#f4f4f4]" : "text-[#111111]"}`}
           >
-            <motion.div {...intro(0)} className="flex items-center">
-              {logoSrc ? (
-                <img src={logoSrc} alt={brand} decoding="async" className="h-[2rem] w-auto max-w-[8rem] object-contain" />
-              ) : (
-                <p aria-hidden={monogram ? undefined : true} className="text-[length:var(--text-h3)] font-semibold leading-none tracking-[var(--heading-tracking)]">{glyph}</p>
-              )}
+            <motion.div {...intro(0)} className="flex items-center gap-2">
+              <span className="flex items-center justify-center w-7 h-7 rounded bg-[#111111] text-[#dadada] font-archivo font-black text-xs">M</span>
+              <span className="font-archivo font-extrabold text-2xl tracking-tighter uppercase">{brand}</span>
             </motion.div>
           </a>
 
           {/* Desktop Navigation Links & Booking CTA */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-7">
             <nav aria-label="Desktop Main Navigation">
-              <ul className="flex items-center gap-6 text-sm font-medium">
+              <ul className="flex items-center gap-6 text-xs font-mono font-medium tracking-wide uppercase">
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
                     <a
                       href={item.href}
-                      className="text-[#1B1D1A]/80 hover:text-[#3D5139] transition-colors duration-200"
+                      className="text-[#111111]/80 hover:text-[#111111] hover:underline underline-offset-4 transition-colors duration-200"
                     >
                       {item.name}
                     </a>
@@ -98,7 +94,7 @@ const NavbarCrossMenu = ({
             </nav>
             <a
               href="#contact-arch-window"
-              className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-full bg-[#3D5139] text-white hover:bg-[#2F402B] transition-colors shadow-sm"
+              className="btn-primary py-2 px-5 text-xs font-mono uppercase tracking-wider"
             >
               Book 15-Min Call
             </a>
@@ -111,7 +107,7 @@ const NavbarCrossMenu = ({
             aria-expanded={open}
             aria-label={open ? closeText : menuText}
             onClick={() => setOpen((value) => !value)}
-            className={`flex md:hidden size-[2.75rem] items-center justify-center transition-colors duration-500 ${open ? "text-background" : "text-[#1B1D1A]"}`}
+            className={`flex md:hidden size-[2.75rem] items-center justify-center transition-colors duration-500 ${open ? "text-[#f4f4f4]" : "text-[#111111]"}`}
           >
             <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
               <div
@@ -137,16 +133,16 @@ const NavbarCrossMenu = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0%)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: reduce ? 0.2 : kit.base, ease: kit.easeInOut }}
-            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-foreground pb-[var(--gutter)] pt-[6rem] text-background lg:pt-[7rem]"
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-[#000000] pb-[var(--gutter)] pt-[6rem] text-[#f4f4f4] lg:pt-[7rem]"
           >
             <nav aria-label="Main" className="mx-auto flex w-[var(--container)] flex-1 flex-col justify-center">
-              <ul className="flex flex-col items-start">
+              <ul className="flex flex-col items-start gap-3">
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
                     <a href={item.href} onClick={close} className="block py-[0.1em]">
                       <motion.p
                         {...rise(0.3 + i * 0.06)}
-                        className="text-[length:calc(var(--text-display)*0.62)] leading-[0.95] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+                        className="font-archivo text-4xl sm:text-6xl font-bold tracking-tight uppercase hover:text-[#dadada] transition-colors"
                       >
                         {item.name}
                       </motion.p>
@@ -158,15 +154,15 @@ const NavbarCrossMenu = ({
 
             <motion.div
               {...rise(0.3 + navItems.length * 0.06)}
-              className="mx-auto mt-[2.5rem] flex w-[var(--container)] flex-col gap-[1rem] border-t border-background/20 pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between"
+              className="mx-auto mt-[2.5rem] flex w-[var(--container)] flex-col gap-[1rem] border-t border-white/20 pt-[1.25rem] lg:flex-row lg:items-center lg:justify-between"
             >
-              <a href={contactHref} onClick={close} className="text-[length:var(--text-body-lg)] leading-[1.2] [overflow-wrap:anywhere]">
+              <a href={contactHref} onClick={close} className="font-mono text-sm leading-[1.2] opacity-80 hover:opacity-100">
                 {contactLabel}
               </a>
               {socials.length > 0 && (
                 <div className="flex flex-wrap items-center gap-[1.25rem]">
                   {socials.map((social, i) => (
-                    <a key={`${social.label}-${i}`} href={social.href} className="text-[length:var(--text-small)] font-medium leading-none opacity-70 transition-opacity duration-[var(--dur-fast)] hover:opacity-100">
+                    <a key={`${social.label}-${i}`} href={social.href} className="text-xs font-mono tracking-wider uppercase opacity-70 transition-opacity duration-[var(--dur-fast)] hover:opacity-100">
                       {social.label}
                     </a>
                   ))}
