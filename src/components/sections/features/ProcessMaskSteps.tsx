@@ -25,8 +25,8 @@ type ProcessMaskStepsProps = {
 const defaultItems: Step[] = [
   { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-with-graphic-tablet_23-2148989936.jpg" },
   { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://img.b2bpic.net/free-photo/close-up-hand-writing-map_23-2148666276.jpg" },
-  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg" },
-  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg" },
+  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg?_wi=1" },
+  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg?_wi=1" },
 ];
 
 const MONO_BGS = ["bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#262626] text-[#f4f4f4] border-white/20", "bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#d6d6d6] text-[#111111] border-black/20"];

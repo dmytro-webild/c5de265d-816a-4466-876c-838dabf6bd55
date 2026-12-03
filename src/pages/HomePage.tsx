@@ -122,13 +122,13 @@ export default function HomePage() {
             {
               title: "3. You approve",
               description: "Review the live draft directly on your phone, test every link, and share feedback before launch.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg?_wi=2",
               imageAlt: "You approve"
             },
             {
               title: "4. We launch",
               description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.",
-              imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg?_wi=2",
               imageAlt: "We launch"
             }
           ]}
