@@ -38,29 +38,29 @@ const defaultItems: Service[] = [
     title: "Conversion-Focused Design",
     description: "Layouts built around one goal: turning visitors into bookings and calls.",
     tags: ["Custom Design", "Mobile First", "High Conversion"],
-    imageSrc: "https://img.b2bpic.net/free-photo/front-view-delicious-pie-with-strawberries-macarons-cup-tea-blue-surface-cake-biscuit-sweet-candy-pie-cookie_140725-66726.jpg",
-    imageAlt: "Conversion focused design preview"
+    imageSrc: "https://img.b2bpic.net/free-photo/homepage-seen-laptop-screen_23-2149416722.jpg",
+    imageAlt: "Homepage seen on laptop screen"
   },
   {
     title: "Local Search & Discovery",
     description: "Search setup, Google Maps directions, direct links to Google reviews.",
     tags: ["GOOGLE MAPS", "SEARCH SETUP", "REVIEWS LINK"],
-    imageSrc: "https://img.b2bpic.net/free-photo/we-re-back-now-open-cafe-sign-after-covid-19-pandemic_53876-165460.jpg",
-    imageAlt: "Local search and map directions preview"
+    imageSrc: "https://img.b2bpic.net/free-photo/map-pin-location-direction-position-graphic_53876-120739.jpg",
+    imageAlt: "Map Pin Location Direction Position Graphic"
   },
   {
     title: "Direct Conversion Actions",
     description: "Click-to-call, WhatsApp, booking forms on every page.",
     tags: ["Click-to-Call", "WhatsApp", "Booking Forms"],
-    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671567.jpg",
-    imageAlt: "Direct WhatsApp and call actions"
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-sportswear-sitting-indoors-looking-smartphone-before-workout_93675-133616.jpg",
+    imageAlt: "Beautiful young woman in sportswear sitting indoors and looking at smartphone before workout"
   },
   {
     title: "Launch & Support",
     description: "Fast delivery, hosting setup, ongoing small updates.",
     tags: ["Fast Delivery", "Hosting Setup", "Ongoing Support"],
-    imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg?_wi=2",
-    imageAlt: "Launch and ongoing support"
+    imageSrc: "https://img.b2bpic.net/free-photo/young-asia-freelance-creative-designer-programer-focus-working-hand-using-pen-with-tablet-thinking-concentrate-working-late-home-overtime-night-low-light-ambient-living-room-with-city-bokeh_609648-2604.jpg",
+    imageAlt: "Young Asia freelance creative designer programer focus working hand using pen with tablet thinking concentrate working l"
   }
 ];
 
