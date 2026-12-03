@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Utensils, Coffee, Stethoscope, Wrench, Scissors, Dumbbell, Store, ArrowUpRight } from "lucide-react";
+import { Utensils, Stethoscope, Wrench, Scissors, ArrowUpRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
@@ -19,53 +19,32 @@ export type IndustryItem = {
 
 const defaultIndustries: IndustryItem[] = [
   {
-    icon: Utensils,
-    title: "Restaurants",
-    badge: "Hospitality",
-    action: "Browse menu & book a table",
-    description: "Browse the visual digital menu, reserve a dining table in seconds, or open a direct online ordering link without downloading heavy PDFs."
-  },
-  {
-    icon: Coffee,
-    title: "Coffee Shops & Cafés",
-    badge: "Café & Bakery",
-    action: "See drinks, hours & branches",
-    description: "See specialty drink menus, check live opening hours, and open one-tap Google Maps directions to the nearest branch."
-  },
-  {
     icon: Stethoscope,
     title: "Clinics & Medical",
     badge: "Healthcare",
-    action: "Browse services & book appointments",
-    description: "Browse medical services and clear treatment lists, then reach the clinic's instant appointment booking system or direct WhatsApp desk."
+    action: "Browse services & treatment lists, instant appointment booking or direct WhatsApp desk.",
+    description: "Browse clear medical treatment lists, specialist doctor profiles, and direct appointment booking or instant WhatsApp consultation."
+  },
+  {
+    icon: Utensils,
+    title: "Restaurants & Cafés",
+    badge: "Food & Beverage",
+    action: "Menu, table booking, WhatsApp orders.",
+    description: "Interactive visual digital menus, instant table reservations, and zero-friction direct WhatsApp food ordering links."
+  },
+  {
+    icon: Scissors,
+    title: "Salons & Aesthetics",
+    badge: "Beauty",
+    action: "Treatment catalog, instant quote, portfolio.",
+    description: "Explore beauty treatment catalogs, transparent service packages, and request custom quotes with direct booking."
   },
   {
     icon: Wrench,
     title: "Plumbers & Repair",
     badge: "Home Services",
-    action: "Check service area & request quote",
-    description: "Check covered neighborhoods in Dubai and the UAE, view common repair rates, and submit rapid quote requests or emergency callouts."
-  },
-  {
-    icon: Scissors,
-    title: "Salons & Spas",
-    badge: "Beauty & Wellness",
-    action: "Compare treatments & prices",
-    description: "Compare treatment packages, view haircut and spa service pricing upfront, and tap directly into online reservation platforms."
-  },
-  {
-    icon: Dumbbell,
-    title: "Gyms & Fitness",
-    badge: "Sports & Fitness",
-    action: "View class schedules & claim trial",
-    description: "View daily group class timetables, explore trainer profiles, and claim a free day pass or trial session with a single tap."
-  },
-  {
-    icon: Store,
-    title: "Other Local Businesses",
-    badge: "Services & Retail",
-    action: "Understand offer & contact fast",
-    description: "Understand your core offer within 5 seconds of landing, find your exact location, and connect directly via phone call or WhatsApp."
+    action: "Covered neighbourhoods, repair rates, rapid quote requests or emergency callouts.",
+    description: "Check covered neighborhoods across Dubai & UAE, view transparent repair rates, and submit emergency callout requests."
   }
 ];
 
@@ -80,7 +59,7 @@ type IndustriesSectionProps = {
 
 export default function IndustriesSection({
   title = "What should your customers be able to do?",
-  description = "Every local business type requires a frictionless customer journey. We build targeted features so your visitors take immediate action.",
+  description = "Every local business requires a custom, zero-friction customer journey built for instant action.",
   industries = defaultIndustries,
   ariaLabel,
   className
@@ -103,6 +82,13 @@ export default function IndustriesSection({
       <div className="mx-auto w-[var(--container)]">
         {/* Header */}
         <div className="mb-16 text-center max-w-3xl mx-auto">
+          <motion.div
+            {...rise(0.04)}
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#f4f4f4] text-xs font-mono font-medium uppercase tracking-wider mb-4"
+          >
+            <span>● INDUSTRIES</span>
+          </motion.div>
+
           <motion.h2
             {...rise(0.08)}
             className="font-archivo text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#f4f4f4]"
@@ -112,76 +98,53 @@ export default function IndustriesSection({
           {description && (
             <motion.p
               {...rise(0.16)}
-              className="mt-4 text-base sm:text-lg text-[#6f6f6f] leading-relaxed max-w-2xl mx-auto"
+              className="mt-4 text-base sm:text-lg text-[#6f6f6f] leading-relaxed max-w-2xl mx-auto font-mono"
             >
               {description}
             </motion.p>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {industries.map((item, index) => {
-            const Icon = item.icon;
-            // Alternating card styles for editorial look: 1c1c1c, 262626, and one light card d6d6d6
-            const isLightCard = index === 2 || index === 5;
-            const cardBgClass = isLightCard
-              ? "bg-[#d6d6d6] text-[#111111] border-black/20"
-              : index % 2 === 0
-              ? "bg-[#1c1c1c] text-[#f4f4f4] border-white/18"
-              : "bg-[#262626] text-[#f4f4f4] border-white/20";
-
+        {/* 3D-Tilt Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {industries.map((ind, idx) => {
+            const Icon = ind.icon;
             return (
-              <motion.div
-                key={index}
-                {...rise(0.1 + index * 0.05)}
-                className={cn(index === industries.length - 1 && "md:col-span-2 lg:col-span-3")}
-              >
+              <motion.div key={idx} {...rise(0.1 + idx * 0.06)}>
                 <TiltCard maxTilt={8} className="h-full rounded-2xl">
-                  <div
-                    className={cn(
-                      "group relative flex flex-col justify-between rounded-2xl p-6 md:p-8 transition-all duration-300 border h-full",
-                      cardBgClass
-                    )}
-                  >
+                  <div className="relative flex flex-col justify-between rounded-2xl bg-[#1c1c1c] border border-white/18 p-6 lg:p-7 h-full hover:border-white/40 transition-colors">
+                    
                     <div>
-                      <div className="flex items-center justify-between gap-4 mb-6">
-                        <div className={cn(
-                          "flex size-12 items-center justify-center rounded-xl",
-                          isLightCard ? "bg-[#111111] text-[#f4f4f4]" : "bg-[#f4f4f4] text-[#111111]"
-                        )}>
-                          <Icon className="size-6 stroke-[1.75]" />
+                      {/* Top Bar: Dark Icon Tile & Hairline Tag */}
+                      <div className="flex items-center justify-between mb-6">
+                        <div className="w-12 h-12 rounded-xl bg-[#262626] border border-white/20 flex items-center justify-center text-white">
+                          <Icon className="w-6 h-6" />
                         </div>
-                        <span className={cn(
-                          "rounded-full px-3 py-1 text-xs font-mono uppercase border",
-                          isLightCard ? "bg-black/10 border-black/20 text-[#111111]" : "bg-white/10 border-white/20 text-[#f4f4f4]"
-                        )}>
-                          {item.badge}
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#f4f4f4] bg-white/10 px-2.5 py-1 rounded-full border border-white/20">
+                          {ind.badge}
                         </span>
                       </div>
 
-                      <h3 className="font-archivo text-xl font-bold uppercase tracking-tight mb-2">
-                        {item.title}
+                      {/* Title & Description */}
+                      <h3 className="font-archivo text-xl font-bold uppercase tracking-tight text-[#f4f4f4] mb-3">
+                        {ind.title}
                       </h3>
-                      
-                      <div className={cn(
-                        "inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded-md mb-4 border",
-                        isLightCard ? "bg-black/10 text-[#111111] border-black/20" : "bg-white/10 text-white border-white/20"
-                      )}>
-                        <span>{item.action}</span>
-                      </div>
-
-                      <p className={cn("text-xs sm:text-sm font-mono leading-relaxed", isLightCard ? "text-[#333333]" : "text-[#6f6f6f]")}>
-                        {item.description}
+                      <p className="text-xs font-mono text-[#6f6f6f] leading-relaxed mb-6">
+                        {ind.description}
                       </p>
                     </div>
 
-                    <div className={cn(
-                      "mt-6 pt-4 border-t flex items-center justify-between text-xs font-mono transition-colors",
-                      isLightCard ? "border-black/15 text-[#333333]" : "border-white/15 text-[#6f6f6f] group-hover:text-white"
-                    )}>
-                      <span>Optimized journey</span>
-                      <ArrowUpRight className="size-4 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    {/* Footer Link */}
+                    <div className="pt-4 border-t border-white/15">
+                      <a
+                        href="#contact-arch-window"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-[#f4f4f4] hover:text-white font-bold group"
+                      >
+                        <span>Optimized journey</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </a>
                     </div>
+
                   </div>
                 </TiltCard>
               </motion.div>

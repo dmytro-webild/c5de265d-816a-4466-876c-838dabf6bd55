@@ -13,6 +13,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const cardBgs = [
+  "bg-[#111111] text-[#f4f4f4] border-white/18",
   "bg-[#1c1c1c] text-[#f4f4f4] border-white/18",
   "bg-[#262626] text-[#f4f4f4] border-white/20",
   "bg-[#d6d6d6] text-[#111111] border-black/20",
@@ -33,9 +34,34 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "Custom & Mobile Design", description: "Tailored visual design and mobile-friendly layouts built for fast-loading performance on all smartphones.", tags: ["Custom Design", "Mobile First", "Fast Loading"] },
-  { title: "Local Search & Discovery", description: "Basic search setup, Google Maps directions, and direct links to your existing Google customer reviews.", tags: ["Google Maps", "Basic Search Setup", "Reviews Link"] },
-  { title: "Direct Conversion Actions", description: "Prominent WhatsApp chat buttons, tap-to-call actions, and connections to booking or ordering platforms where suitable.", tags: ["WhatsApp", "Tap-To-Call", "Bookings"] },
+  {
+    title: "Conversion-Focused Design",
+    description: "Layouts built around one goal: turning visitors into bookings and calls.",
+    tags: ["Custom Design", "Mobile First", "High Conversion"],
+    imageSrc: "https://img.b2bpic.net/free-photo/homepage-seen-laptop-screen_23-2149416722.jpg",
+    imageAlt: "Homepage seen on laptop screen"
+  },
+  {
+    title: "Local Search & Discovery",
+    description: "Search setup, Google Maps directions, direct links to Google reviews.",
+    tags: ["GOOGLE MAPS", "SEARCH SETUP", "REVIEWS LINK"],
+    imageSrc: "https://img.b2bpic.net/free-photo/map-pin-location-direction-position-graphic_53876-120739.jpg",
+    imageAlt: "Map Pin Location Direction Position Graphic"
+  },
+  {
+    title: "Direct Conversion Actions",
+    description: "Click-to-call, WhatsApp, booking forms on every page.",
+    tags: ["Click-to-Call", "WhatsApp", "Booking Forms"],
+    imageSrc: "https://img.b2bpic.net/free-photo/beautiful-young-woman-sportswear-sitting-indoors-looking-smartphone-before-workout_93675-133616.jpg",
+    imageAlt: "Beautiful young woman in sportswear sitting indoors and looking at smartphone before workout"
+  },
+  {
+    title: "Launch & Support",
+    description: "Fast delivery, hosting setup, ongoing small updates.",
+    tags: ["Fast Delivery", "Hosting Setup", "Ongoing Support"],
+    imageSrc: "https://img.b2bpic.net/free-photo/young-asia-freelance-creative-designer-programer-focus-working-hand-using-pen-with-tablet-thinking-concentrate-working-late-home-overtime-night-low-light-ambient-living-room-with-city-bokeh_609648-2604.jpg",
+    imageAlt: "Young Asia freelance creative designer programer focus working hand using pen with tablet thinking concentrate working l"
+  }
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
@@ -56,7 +82,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
     shown: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: kit.base, ease: kit.ease, delay } }),
   };
   const step = Math.min(index, 6);
-  const isLight = index === 2;
+  const isLight = index === 3;
 
   return (
     <>
