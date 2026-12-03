@@ -76,22 +76,22 @@ export default function HomePage() {
               title: "Custom & Mobile Design",
               description: "Tailored visual design and mobile-friendly layouts built for fast-loading performance on all smartphones.",
               tags: ["Custom Design", "Mobile First", "Fast Loading"],
-              imageSrc: "https://img.b2bpic.net/free-photo/front-view-delicious-pie-with-strawberries-macarons-cup-tea-blue-surface-cake-biscuit-sweet-candy-pie-cookie_140725-66726.jpg",
-              imageAlt: "Digital menu preview"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707602-d34k2nkf.png",
+              imageAlt: "Custom & Mobile Design preview"
             },
             {
               title: "Local Search & Discovery",
               description: "Basic search setup, Google Maps directions, and direct links to your existing Google customer reviews.",
               tags: ["Google Maps", "Basic Search Setup", "Reviews Link"],
-              imageSrc: "https://img.b2bpic.net/free-photo/we-re-back-now-open-cafe-sign-after-covid-19-pandemic_53876-165460.jpg",
-              imageAlt: "Google Maps and location setup"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707604-t1xo9j3g.png",
+              imageAlt: "Local Search & Discovery preview"
             },
             {
               title: "Direct Conversion Actions",
               description: "Prominent WhatsApp chat buttons, tap-to-call actions, and connections to booking or ordering platforms where suitable.",
               tags: ["WhatsApp", "Tap-To-Call", "Bookings"],
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671567.jpg",
-              imageAlt: "WhatsApp and direct call"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707605-j93icawq.png",
+              imageAlt: "Direct Conversion Actions preview"
             }
           ]}
           scopeNotice={{
