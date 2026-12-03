@@ -23,10 +23,10 @@ type ProcessMaskStepsProps = {
 };
 
 const defaultItems: Step[] = [
-  { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565754-qfrbdqcr.png" },
-  { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565755-dwo6gcv1.png" },
-  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-rodeg253.png" },
-  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-czmyr6u7.png" },
+  { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565754-qfrbdqcr.png?_wi=1" },
+  { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565755-dwo6gcv1.png?_wi=1" },
+  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-rodeg253.png?_wi=1" },
+  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-czmyr6u7.png?_wi=1" },
 ];
 
 const MONO_BGS = ["bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#262626] text-[#f4f4f4] border-white/20", "bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#d6d6d6] text-[#111111] border-black/20"];

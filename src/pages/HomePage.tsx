@@ -116,25 +116,25 @@ export default function HomePage() {
             {
               title: "1. Book a call",
               description: "We review how customers find you and what you want them to do during a focused 15-minute call.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565754-qfrbdqcr.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565754-qfrbdqcr.png?_wi=2",
               imageAlt: "Book a call"
             },
             {
               title: "2. We design",
               description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565755-dwo6gcv1.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565755-dwo6gcv1.png?_wi=2",
               imageAlt: "We design"
             },
             {
               title: "3. You approve",
               description: "Review the live draft directly on your phone, test every link, and share feedback before launch.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-rodeg253.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-rodeg253.png?_wi=2",
               imageAlt: "You approve"
             },
             {
               title: "4. We launch",
               description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-czmyr6u7.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-czmyr6u7.png?_wi=2",
               imageAlt: "We launch"
             }
           ]}
