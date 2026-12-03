@@ -122,7 +122,7 @@ export default function HomePage() {
             {
               title: "2. We design",
               description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332929341-q0xxgl1y.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332929341-q0xxgl1y.png?_wi=2",
               imageAlt: "We design"
             },
             {
@@ -134,7 +134,7 @@ export default function HomePage() {
             {
               title: "4. We launch",
               description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332929343-dlbxkabj.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332929343-dlbxkabj.png?_wi=2",
               imageAlt: "We launch"
             }
           ]}
