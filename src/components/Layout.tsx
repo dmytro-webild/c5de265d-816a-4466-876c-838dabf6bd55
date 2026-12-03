@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarCrossMenu
           brand="MECLIN"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796322566533-6igppujp.png"
           navItems={[
             {
               name: "Work",
@@ -55,6 +56,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer" className="relative z-10 flex min-h-svh flex-col justify-end bg-[#000000] text-[#f4f4f4] pt-[clamp(4rem,9svh,6rem)]">
         <FooterNewsletterReveal
           brand="MECLIN"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796322566533-6igppujp.png"
           socials={[
             {
               text: "Instagram",

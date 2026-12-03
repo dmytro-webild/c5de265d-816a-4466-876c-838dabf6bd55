@@ -31,6 +31,7 @@ type FooterNewsletterRevealProps = {
 
 const FooterNewsletterReveal = ({
   brand = "MECLIN",
+  logoSrc = "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796322566533-6igppujp.png",
   socials = [],
   message = "Make it easy for customers to choose you,",
   messageMuted = "whether you run a local restaurant, café, salon, clinic or service business in Dubai & UAE.",
@@ -72,7 +73,11 @@ const FooterNewsletterReveal = ({
         {/* Top bar: Brand emblem & Socials */}
         <div className="flex items-center justify-between border-b border-white/15 pb-8">
           <div className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-8 h-8 rounded bg-[#f4f4f4] text-[#111111] font-archivo font-extrabold text-sm">M</span>
+            {logoSrc ? (
+              <img src={logoSrc} alt={`${brand} logo`} className="w-8 h-8 rounded-lg object-cover" />
+            ) : (
+              <span className="flex items-center justify-center w-8 h-8 rounded bg-[#f4f4f4] text-[#111111] font-archivo font-extrabold text-sm">M</span>
+            )}
             <span className="font-archivo font-bold text-2xl tracking-tight uppercase">{brand}</span>
           </div>
 
