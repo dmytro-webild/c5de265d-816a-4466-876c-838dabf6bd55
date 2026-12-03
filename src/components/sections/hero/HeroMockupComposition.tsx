@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import Hero3dScene from "./Hero3dScene";
-import { openCalModal } from "@/utils/cal";
+import { scrollToBooking } from "@/utils/cal";
 
 export type HeroMockupCompositionProps = {
   eyebrow?: string;
@@ -97,9 +97,7 @@ export default function HeroMockupComposition({
             >
               <button
                 type="button"
-                onClick={() => openCalModal()}
-                data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-                data-cal-namespace="secret"
+                onClick={() => scrollToBooking()}
                 className="bg-[#111111] hover:bg-black text-[#f4f4f4] py-3 px-6 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all text-center shadow-md border border-black/20 cursor-pointer"
               >
                 {primaryCtaText}
