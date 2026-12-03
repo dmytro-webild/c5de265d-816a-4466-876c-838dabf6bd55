@@ -1,4 +1,5 @@
 import HeroMockupComposition from "@/components/sections/hero/HeroMockupComposition";
+import StatementManifestoSection from "@/components/sections/statement/StatementManifestoSection";
 import InteractivePortfolioSection from "@/components/sections/gallery/InteractivePortfolioSection";
 import CustomerQuestionsSection from "@/components/sections/features/CustomerQuestionsSection";
 import FounderNoteSection from "@/components/sections/about/FounderNoteSection";
@@ -19,23 +20,28 @@ export default function HomePage() {
       {/* 1. HERO */}
       <div id="hero" data-webild-section="HeroMockupComposition" data-webild-section-id="HeroMockupComposition-1" data-section="hero" data-scene>
         <HeroMockupComposition
-          eyebrow="Website design for Dubai & the UAE"
-          headline="Make it easy for customers to choose you."
+          eyebrow="WEBSITE DESIGN FOR DUBAI & THE UAE"
+          headline="MAKE IT EASY TO CHOOSE YOU."
           subheadline="MECLIN builds websites for restaurants, cafés and local businesses. Give customers one place to see what you offer, find you and book or message you."
-          primaryCtaText="Book a Free Call"
+          primaryCtaText="Book a Free Call ↗"
           primaryCtaHref="#contact-arch-window"
-          secondaryCtaText="Explore the Demos"
+          secondaryCtaText="Explore the Demos →"
           secondaryCtaHref="#interactive-portfolio"
           microcopy="Free 15-minute call · No obligation"
         />
       </div>
 
-      {/* 2. PORTFOLIO (Placed directly after Hero) */}
+      {/* 2. STATEMENT (Black section with Word Fill Manifesto) */}
+      <div id="statement" data-webild-section="StatementManifestoSection" data-webild-section-id="StatementManifestoSection-1" data-section="statement">
+        <StatementManifestoSection />
+      </div>
+
+      {/* 3. WORK / CONCEPT DEMOS */}
       <div id="interactive-portfolio" data-webild-section="InteractivePortfolioSection" data-webild-section-id="InteractivePortfolioSection-1" data-section="interactive-portfolio">
         <InteractivePortfolioSection />
       </div>
 
-      {/* 3. CUSTOMER QUESTIONS */}
+      {/* 4. CUSTOMER QUESTIONS */}
       <div id="customer-questions" data-webild-section="CustomerQuestionsSection" data-webild-section-id="CustomerQuestionsSection-1" data-section="customer-questions">
         <CustomerQuestionsSection
           heading="Give customers the answers they came for."
@@ -43,12 +49,12 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 4. FOUNDER NOTE */}
+      {/* 5. FOUNDER NOTE */}
       <div id="founder-note" data-webild-section="FounderNoteSection" data-webild-section-id="FounderNoteSection-1" data-section="founder-note">
         <FounderNoteSection />
       </div>
 
-      {/* 5. INDUSTRIES SECTION */}
+      {/* 6. INDUSTRIES SECTION */}
       <div id="industries" data-webild-section="IndustriesSection" data-webild-section-id="IndustriesSection-1" data-section="industries">
         <IndustriesSection
           title="What should your customers be able to do?"
@@ -56,7 +62,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 6. SERVICES SECTION */}
+      {/* 7. SERVICES SECTION */}
       <div id="services" data-webild-section="ServicesStackCards" data-webild-section-id="ServicesStackCards-1" data-section="services" data-scene>
         <ServicesStackCards
           title="A website you can use from day one."
@@ -101,7 +107,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 7. FOUR-STEP PROCESS TIMELINE */}
+      {/* 8. FOUR-STEP PROCESS TIMELINE */}
       <div id="process-mask-steps" data-webild-section="ProcessMaskSteps" data-webild-section-id="ProcessMaskSteps-1" data-section="process-mask-steps">
         <ProcessMaskSteps
           title="From first call to live website"
@@ -135,7 +141,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 8. THREE-TIER PACKAGES SECTION */}
+      {/* 9. THREE-TIER PACKAGES SECTION */}
       <div id="packages" data-webild-section="PackagesSection" data-webild-section-id="PackagesSection-1" data-section="packages">
         <PackagesSection
           title="Three packages built for local UAE businesses"
@@ -143,7 +149,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 9. FAQ ACCORDION */}
+      {/* 10. FAQ ACCORDION */}
       <div id="faq" data-webild-section="FaqBlurAccordion" data-webild-section-id="FaqBlurAccordion-1" data-section="faq">
         <FaqBlurAccordion
           title="Before you book"
@@ -177,7 +183,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 10. DARK NAVY FINAL CTA & BOOKING SECTION */}
+      {/* 11. DARK NAVY FINAL CTA & BOOKING SECTION */}
       <div id="final-cta" data-webild-section="StatementDarkCta" data-webild-section-id="StatementDarkCta-1" data-section="final-cta">
         <StatementDarkCta
           label="Ready to grow?"
@@ -193,7 +199,7 @@ export default function HomePage() {
         />
       </div>
 
-      {/* CONTACT FORM */}
+      {/* 12. CONTACT FORM */}
       <div id="contact-arch-window" data-webild-section="ContactArchWindow" data-webild-section-id="ContactArchWindow-1" data-section="contact-arch-window">
         <ContactArchWindow
           title="Book a free 15-minute website review"

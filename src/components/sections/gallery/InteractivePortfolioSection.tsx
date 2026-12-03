@@ -1,9 +1,11 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { ExternalLink, X, Utensils, Coffee, HeartPulse, Sparkle, MapPin, CheckCircle, PhoneCall, ChevronRight } from "lucide-react";
+import { ExternalLink, X, Utensils, HeartPulse, Sparkle, MapPin, CheckCircle, ChevronRight } from "lucide-react";
 import TiltCard from "@/components/ui/TiltCard";
 
-type DemoId = "saffron" | "daybreak" | "palm" | "noor" | null;
+type DemoId = "saffron" | "palm" | "noor" | null;
 
 export default function InteractivePortfolioSection() {
   const [activeDemo, setActiveDemo] = useState<DemoId>(null);
@@ -32,7 +34,7 @@ export default function InteractivePortfolioSection() {
 
   const openDemo = (id: DemoId) => {
     setActiveDemo(id);
-    setActiveTab(id === "saffron" ? "menu" : id === "daybreak" ? "drinks" : id === "palm" ? "doctors" : "services");
+    setActiveTab(id === "saffron" ? "menu" : id === "palm" ? "doctors" : "services");
     setResSubmitted(false);
     setClinicSubmitted(false);
     setNoorSubmitted(false);
@@ -44,29 +46,18 @@ export default function InteractivePortfolioSection() {
       name: "Saffron Table",
       category: "Restaurant",
       tagline: "Contemporary Middle Eastern & Mediterranean Grill",
-      location: "Al Wasl Road, Dubai",
+      location: "Jumeirah, Dubai",
       image: "https://img.b2bpic.net/free-photo/vegetable-stew-with-meat-corn-pieces-chili-pepper-vegetables-basilic-parsley-white-plate_114579-115.jpg",
       icon: Utensils,
       description: "Explore instant digital menu items and test reserving a table with real-time slot selection.",
-      features: ["Mobile Digital Menu", "Table Booking Widget", "Opening Hours & Location"]
-    },
-    {
-      id: "daybreak" as const,
-      name: "Daybreak Coffee",
-      category: "Specialty Café",
-      tagline: "Artisanal Coffee Roastery & Micro-Bakery",
-      location: "Al Quoz 1, Dubai",
-      image: "https://img.b2bpic.net/free-photo/high-angle-coffee-making-with-machine_23-2148865579.jpg",
-      icon: Coffee,
-      description: "Browse cold brews, V60 single origins, check live cafe hours, and trigger 1-tap WhatsApp orders.",
-      features: ["Drinks & Pastry Menu", "Live Store Status", "Direct WhatsApp Ordering"]
+      features: ["Menu Showcase", "Table Booking", "WhatsApp Orders"]
     },
     {
       id: "palm" as const,
-      name: "Palm Family Clinic",
+      name: "Palm Clinic",
       category: "Medical & Healthcare",
       tagline: "Boutique Wellness, Dentistry & Family Care",
-      location: "Jumeirah Beach Road, Dubai",
+      location: "Jumeirah, Dubai",
       image: "https://img.b2bpic.net/free-photo/portrait-handsome-bearded-dentist-male-glasses-wearing-blue-uniform-sitting-dentist-office-looking-camera_613910-18529.jpg",
       icon: HeartPulse,
       description: "View specialist doctor profiles, operating hours, and test booking a consultation slot.",
@@ -77,7 +68,7 @@ export default function InteractivePortfolioSection() {
       name: "Studio Noor",
       category: "Salon & Aesthetics",
       tagline: "Luxury Hair Design, Facial Spa & Aesthetics",
-      location: "DIFC Gate Avenue, Dubai",
+      location: "DIFC, Dubai",
       image: "https://img.b2bpic.net/free-photo/body-scrub-dried-shell-essential-oil-soap-bar-napkin-smartphone-black-background_23-2147971434.jpg",
       icon: Sparkle,
       description: "Explore beauty treatments, transparent service packages, and request a personalized quote.",
@@ -91,14 +82,23 @@ export default function InteractivePortfolioSection() {
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[#f4f4f4] text-xs font-mono font-medium uppercase tracking-wider mb-4"
+          >
+            <span>● WORK</span>
+          </motion.div>
+
           <motion.h2
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="font-archivo text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#f4f4f4] mb-6"
+            className="font-archivo text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#f4f4f4] mb-4"
           >
-            Try it as your customer would.
+            Selected concept demos
           </motion.h2>
 
           <motion.p
@@ -106,15 +106,15 @@ export default function InteractivePortfolioSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-base sm:text-lg text-[#6f6f6f] leading-relaxed max-w-2xl mx-auto"
+            className="text-base sm:text-lg text-[#6f6f6f] font-mono leading-relaxed max-w-2xl mx-auto"
           >
-            Click any concept demo below to open a working preview. Test how fast diners browse menus, check opening hours, or reserve table & appointment slots on mobile.
+            Watch a customer journey, end to end.
           </motion.p>
         </div>
 
-        {/* Top Featured Projects (Saffron Table & Daybreak Coffee) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          {demos.slice(0, 2).map((demo, idx) => {
+        {/* 3D-Tilt Grayscale Cards Grid (3 Concept Demos) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          {demos.map((demo, idx) => {
             const Icon = demo.icon;
             return (
               <motion.div
@@ -122,20 +122,20 @@ export default function InteractivePortfolioSection() {
                 initial={{ opacity: 0, y: 28, scale: 0.94 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.6, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
               >
                 <TiltCard maxTilt={8} className="h-full rounded-2xl">
                   <div
                     onClick={() => openDemo(demo.id)}
-                    className="group relative bg-[#1c1c1c] border border-white/18 rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between h-full"
+                    className="group relative bg-[#1c1c1c] border border-white/18 rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between h-full hover:border-white/40 transition-colors"
                   >
                     <div>
-                      {/* Top Image Preview Banner */}
-                      <div className="relative h-64 w-full overflow-hidden bg-black">
+                      {/* Image Preview Banner (Grayscale) */}
+                      <div className="relative h-60 w-full overflow-hidden bg-black">
                         <img
                           src={demo.image}
                           alt={demo.name}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 grayscale contrast-125"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 filter grayscale contrast-125"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#1c1c1c] via-[#1c1c1c]/40 to-transparent" />
 
@@ -146,7 +146,7 @@ export default function InteractivePortfolioSection() {
                         </div>
 
                         {/* Category Tag */}
-                        <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4f4f4] text-[#111111] text-xs font-mono font-semibold uppercase tracking-wider">
+                        <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4f4f4] text-[#111111] text-xs font-mono font-bold uppercase tracking-wider">
                           <Icon className="w-3.5 h-3.5" />
                           <span>{demo.category}</span>
                         </div>
@@ -187,7 +187,7 @@ export default function InteractivePortfolioSection() {
 
                     {/* Card Footer Action Button */}
                     <div className="px-6 pb-6 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#f4f4f4] group-hover:text-white">
-                      <span>Try Concept Demo</span>
+                      <span>Try Concept Demo ↗</span>
                       <div className="p-2 rounded-full bg-white/10 group-hover:bg-white group-hover:text-black transition-all">
                         <ExternalLink className="w-4 h-4" />
                       </div>
@@ -198,121 +198,6 @@ export default function InteractivePortfolioSection() {
             );
           })}
         </div>
-
-        {/* Secondary Demos Grid (Palm Family Clinic & Studio Noor) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {demos.slice(2, 4).map((demo, idx) => {
-            const Icon = demo.icon;
-            return (
-              <motion.div
-                key={demo.id}
-                initial={{ opacity: 0, y: 28, scale: 0.94 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <TiltCard maxTilt={8} className="h-full rounded-2xl">
-                  <div
-                    onClick={() => openDemo(demo.id)}
-                    className="group relative bg-[#1c1c1c] border border-white/18 rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between h-full"
-                  >
-                    <div>
-                      {/* Image Preview Banner */}
-                      <div className="relative h-52 w-full overflow-hidden bg-black">
-                        <img
-                          src={demo.image}
-                          alt={demo.name}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 grayscale contrast-125"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#1c1c1c] via-[#1c1c1c]/40 to-transparent" />
-
-                        {/* Concept Demo Label */}
-                        <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/90 border border-white/20 text-[#f4f4f4] text-[11px] font-mono uppercase tracking-wider">
-                          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                          <span>Concept demo</span>
-                        </div>
-
-                        {/* Category Tag */}
-                        <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4f4f4] text-[#111111] text-xs font-mono font-semibold uppercase tracking-wider">
-                          <Icon className="w-3.5 h-3.5" />
-                          <span>{demo.category}</span>
-                        </div>
-
-                        {/* Banner Content */}
-                        <div className="absolute bottom-4 left-4 right-4 text-[#f4f4f4]">
-                          <h3 className="font-archivo text-xl font-bold uppercase tracking-tight mb-0.5">{demo.name}</h3>
-                          <p className="text-xs text-[#6f6f6f] font-mono flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-white" />
-                            <span>{demo.location}</span>
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Body Content */}
-                      <div className="p-6">
-                        <p className="text-sm font-medium text-[#f4f4f4] mb-3">
-                          {demo.tagline}
-                        </p>
-
-                        <p className="text-xs text-[#6f6f6f] mb-6 leading-relaxed font-mono">
-                          {demo.description}
-                        </p>
-
-                        {/* Feature tags */}
-                        <div className="flex flex-wrap gap-2 mb-2">
-                          {demo.features.map((feat, fIdx) => (
-                            <span
-                              key={fIdx}
-                              className="px-2.5 py-1 rounded bg-[#262626] border border-white/15 text-[#f4f4f4] text-[11px] font-mono"
-                            >
-                              {feat}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Card Footer Action Button */}
-                    <div className="px-6 pb-6 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-mono uppercase tracking-wider text-[#f4f4f4] group-hover:text-white">
-                      <span>Try Concept Demo</span>
-                      <div className="p-2 rounded-full bg-white/10 group-hover:bg-white group-hover:text-black transition-all">
-                        <ExternalLink className="w-4 h-4" />
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Accompanying Light Editorial CTA Card (#d6d6d6 light card) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <TiltCard maxTilt={5} className="rounded-2xl">
-            <div className="bg-[#d6d6d6] text-[#111111] rounded-2xl p-8 lg:p-12 text-center relative overflow-hidden border border-black/20">
-              <div className="relative z-10 max-w-2xl mx-auto">
-                <h3 className="font-archivo text-2xl sm:text-4xl font-bold uppercase tracking-tight mb-4 leading-tight">
-                  Ready to give your UAE business a website that converts?
-                </h3>
-                <p className="text-[#333333] text-sm sm:text-base mb-8 leading-relaxed font-normal">
-                  Let us build a customized digital experience tailored to your brand, menu, operating hours, and location in Dubai.
-                </p>
-                <a
-                  href="#contact-arch-window"
-                  className="btn-primary"
-                >
-                  <span>Book a Free Call</span>
-                  <PhoneCall className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </TiltCard>
-        </motion.div>
 
       </div>
 
@@ -521,62 +406,7 @@ export default function InteractivePortfolioSection() {
                 </div>
               )}
 
-              {/* DEMO 2: DAYBREAK COFFEE */}
-              {activeDemo === "daybreak" && (
-                <div className="p-6 bg-[#000000] max-h-[75vh] overflow-y-auto">
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/15 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white animate-pulse" />
-                      <span className="font-bold text-white font-mono">Open Now • 07:00 - 22:00</span>
-                    </div>
-                    <span className="font-mono text-[#6f6f6f]">Warehouse 42, Al Quoz 1</span>
-                  </div>
-
-                  <h4 className="text-xs font-mono uppercase font-bold text-white mb-3">Popular Cold Brews &amp; Pastries</h4>
-
-                  <div className="space-y-2.5 mb-6">
-                    <div className="p-3 bg-[#1c1c1c] border border-white/15 rounded-xl flex items-center justify-between">
-                      <div>
-                        <div className="text-sm font-bold text-white">Iced Spanish Latte</div>
-                        <div className="text-xs text-[#6f6f6f]">Double espresso, sweetened milk, ice</div>
-                      </div>
-                      <span className="text-xs font-mono font-bold text-white">AED 28</span>
-                    </div>
-
-                    <div className="p-3 bg-[#1c1c1c] border border-white/15 rounded-xl flex items-center justify-between">
-                      <div>
-                        <div className="text-sm font-bold text-white">Single Origin V60 (Ethiopia)</div>
-                        <div className="text-xs text-[#6f6f6f]">Notes of jasmine, bergamot, peach</div>
-                      </div>
-                      <span className="text-xs font-mono font-bold text-white">AED 26</span>
-                    </div>
-
-                    <div className="p-3 bg-[#1c1c1c] border border-white/15 rounded-xl flex items-center justify-between">
-                      <div>
-                        <div className="text-sm font-bold text-white">Pistachio Cream Croissant</div>
-                        <div className="text-xs text-[#6f6f6f]">Freshly baked butter croissant, pistachio filling</div>
-                      </div>
-                      <span className="text-xs font-mono font-bold text-white">AED 24</span>
-                    </div>
-                  </div>
-
-                  <div className="p-4 bg-[#1c1c1c] border border-white/20 rounded-xl flex items-center justify-between">
-                    <div>
-                      <div className="text-xs font-bold text-white">1-Tap WhatsApp Order Button</div>
-                      <div className="text-[11px] text-[#6f6f6f]">Direct pickup order stream for Al Quoz patrons</div>
-                    </div>
-                    <a
-                      href="#contact-arch-window"
-                      onClick={() => setActiveDemo(null)}
-                      className="px-3 py-1.5 bg-white text-black font-mono font-bold text-xs uppercase rounded hover:bg-[#dadada]"
-                    >
-                      Test Action
-                    </a>
-                  </div>
-                </div>
-              )}
-
-              {/* DEMO 3: PALM FAMILY CLINIC */}
+              {/* DEMO 2: PALM CLINIC */}
               {activeDemo === "palm" && (
                 <div className="p-6 bg-[#000000] max-h-[75vh] overflow-y-auto">
                   <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/15 text-xs">
@@ -640,7 +470,7 @@ export default function InteractivePortfolioSection() {
                 </div>
               )}
 
-              {/* DEMO 4: STUDIO NOOR */}
+              {/* DEMO 3: STUDIO NOOR */}
               {activeDemo === "noor" && (
                 <div className="p-6 bg-[#000000] max-h-[75vh] overflow-y-auto">
                   <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/15 text-xs">
