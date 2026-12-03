@@ -7,7 +7,7 @@ import { twMerge } from "tailwind-merge";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import { openCalModal } from "@/utils/cal";
+import { scrollToBooking } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -147,9 +147,7 @@ const StatementDarkCta = ({
             {primaryButton && (
               <button
                 type="button"
-                onClick={() => openCalModal()}
-                data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-                data-cal-namespace="secret"
+                onClick={() => scrollToBooking()}
                 className="bg-[#f4f4f4] hover:bg-white text-[#111111] py-4 px-8 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl hover:scale-105 cursor-pointer"
               >
                 <span>{primaryButton.text}</span>

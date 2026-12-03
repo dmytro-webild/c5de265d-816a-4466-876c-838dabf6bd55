@@ -7,7 +7,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import TiltCard from "@/components/ui/TiltCard";
-import { openCalModal } from "@/utils/cal";
+import { scrollToBooking } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -261,9 +261,7 @@ export default function PackagesSection({
                       <div>
                         <button
                           type="button"
-                          onClick={() => openCalModal()}
-                          data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-                          data-cal-namespace="secret"
+                          onClick={() => scrollToBooking()}
                           className={cn(
                             "w-full text-center justify-center py-3.5 text-xs font-mono uppercase tracking-wider transition-all rounded-full font-bold flex items-center gap-2 cursor-pointer",
                             isFeatured

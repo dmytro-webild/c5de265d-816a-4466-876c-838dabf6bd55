@@ -72,15 +72,17 @@ export function initCal(): void {
   }
 }
 
-export function openCalModal(): void {
-  initCal();
-  if (window.Cal) {
-    const nsApi = window.Cal.ns?.[CAL_NAMESPACE] || window.Cal;
-    nsApi("modal", {
-      calLink: CAL_LINK,
-      config: { layout: "month_view", theme: "dark" },
-    });
+export function scrollToBooking(): void {
+  if (typeof window === "undefined") return;
+  const el = document.getElementById("contact-arch-window");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth" });
+    window.dispatchEvent(new CustomEvent("select-booking-tab", { detail: "calendar" }));
   }
+}
+
+export function openCalModal(): void {
+  scrollToBooking();
 }
 
 export function embedCalInline(elementId: string = "my-cal-inline-secret"): void {

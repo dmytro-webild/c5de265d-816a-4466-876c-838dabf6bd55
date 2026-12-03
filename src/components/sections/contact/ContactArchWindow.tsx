@@ -8,7 +8,7 @@ import { Calendar, MessageSquare, Mail, CheckCircle2, AlertCircle, ExternalLink,
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { MECLIN_CONFIG } from "@/config/meclin";
 import TiltCard from "@/components/ui/TiltCard";
-import { CAL_LINK, embedCalInline, openCalModal } from "@/utils/cal";
+import { CAL_LINK, embedCalInline } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -94,6 +94,12 @@ const ContactArchWindow = ({
       embedCalInline("my-cal-inline-secret");
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    const handleTabSelect = () => setActiveTab("calendar");
+    window.addEventListener("select-booking-tab", handleTabSelect);
+    return () => window.removeEventListener("select-booking-tab", handleTabSelect);
+  }, []);
 
   const hidden = { opacity: 0, y: kit.distance };
   const shown = { opacity: 1, y: 0 };
@@ -182,13 +188,13 @@ const ContactArchWindow = ({
   const words = title.split(/\s+/).filter(Boolean);
 
   const heading = (
-    <div className="flex min-w-0 flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-4">
       <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-[#f4f4f4] w-fit">
         <Sparkles className="h-3.5 w-3.5 text-white" />
         <span>Direct Access · Dubai &amp; UAE</span>
       </div>
 
-      <h2 aria-label={title} className="font-archivo text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-[#f4f4f4] leading-tight max-w-lg">
+      <h2 aria-label={title} className="font-archivo text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#f4f4f4] leading-snug max-w-md">
         {words.map((word, i) => (
           <Fragment key={i}>
             <motion.div
@@ -263,15 +269,15 @@ const ContactArchWindow = ({
   );
 
   return (
-    <section ref={ref} id="contact-arch-window" aria-label={ariaLabel ?? title} className={cn("relative bg-[#000000] py-20 lg:py-28 text-[#f4f4f4] border-b border-white/18", className)}>
+    <section ref={ref} id="contact-arch-window" aria-label={ariaLabel ?? title} className={cn("relative bg-[#000000] py-12 lg:py-16 text-[#f4f4f4] border-b border-white/18", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5 xl:col-span-5">{heading}</div>
 
         <div className="lg:col-span-7 xl:col-span-7">
           <TiltCard maxTilt={5} className="rounded-2xl">
-            <div className="min-w-0 rounded-2xl border border-white/18 bg-[#1c1c1c] p-6 sm:p-8 shadow-2xl">
+            <div className="min-w-0 rounded-2xl border border-white/18 bg-[#1c1c1c] p-5 sm:p-6 shadow-2xl">
               {/* Action Tabs */}
-              <div className="flex border-b border-white/18 mb-6 font-mono text-xs uppercase tracking-wider">
+              <div className="flex border-b border-white/18 mb-5 font-mono text-xs uppercase tracking-wider">
                 <button
                   type="button"
                   onClick={() => setActiveTab("calendar")}
@@ -311,26 +317,15 @@ const ContactArchWindow = ({
 
               {/* TAB 1: CALENDAR EMBED */}
               {activeTab === "calendar" && (
-                <div className="flex flex-col space-y-4 font-mono">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6f6f6f]">
+                <div className="flex flex-col space-y-3 font-mono">
+                  <div className="text-xs text-[#6f6f6f]">
                     <span>Select an available 15-minute time slot:</span>
-                    <button
-                      type="button"
-                      onClick={() => openCalModal()}
-                      data-cal-link={CAL_LINK}
-                      data-cal-namespace="secret"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs text-[#f4f4f4] hover:bg-white hover:text-[#111111] transition-colors cursor-pointer font-mono uppercase"
-                    >
-                      <Calendar className="h-3.5 w-3.5" />
-                      <span>Book via Modal</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </button>
                   </div>
 
-                  <div className="relative min-h-[580px] w-full rounded-xl border border-white/18 bg-[#000000] overflow-hidden">
+                  <div className="relative h-[450px] min-h-[450px] w-full rounded-xl border border-white/18 bg-[#000000] overflow-hidden">
                     <div
                       id="my-cal-inline-secret"
-                      style={{ width: "100%", height: "100%", minHeight: "580px", overflow: "scroll" }}
+                      style={{ width: "100%", height: "450px", minHeight: "450px", overflow: "scroll" }}
                       data-cal-link={CAL_LINK}
                       data-cal-namespace="secret"
                       data-cal-config='{"layout":"month_view","theme":"dark"}'

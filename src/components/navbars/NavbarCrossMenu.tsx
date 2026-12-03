@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import { openCalModal } from "@/utils/cal";
+import { scrollToBooking } from "@/utils/cal";
 
 type NavItem = { name: string; href: string };
 type Social = { label: string; href: string };
@@ -115,9 +115,7 @@ const NavbarCrossMenu = ({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => openCalModal()}
-              data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-              data-cal-namespace="secret"
+              onClick={() => scrollToBooking()}
               className="hidden sm:flex bg-[#111111] hover:bg-black text-[#f4f4f4] py-2 px-5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm border border-black/20 items-center gap-1.5 cursor-pointer"
             >
               <span>Book 15-Min Call</span>
@@ -126,9 +124,7 @@ const NavbarCrossMenu = ({
 
             <button
               type="button"
-              onClick={() => openCalModal()}
-              data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-              data-cal-namespace="secret"
+              onClick={() => scrollToBooking()}
               aria-label="Book 15-Min Call"
               className="flex sm:hidden size-[40px] items-center justify-center rounded-full bg-[#111111] text-white border border-black/20 cursor-pointer shadow-sm"
             >

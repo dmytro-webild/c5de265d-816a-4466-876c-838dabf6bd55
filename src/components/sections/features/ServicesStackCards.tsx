@@ -7,7 +7,7 @@ import { twMerge } from "tailwind-merge";
 import { useImageReady, useKitMotion, usePreloadImages } from "@/components/kit/kitMotion";
 import { MotionMedia } from "@/components/kit/Media";
 import TiltCard from "@/components/ui/TiltCard";
-import { openCalModal } from "@/utils/cal";
+import { scrollToBooking } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -219,9 +219,7 @@ const ServicesStackCards = ({
           {cta && (
             <button
               type="button"
-              onClick={() => openCalModal()}
-              data-cal-link="mouad-el-ismaili-dvkxhh/secret"
-              data-cal-namespace="secret"
+              onClick={() => scrollToBooking()}
               className="bg-[#f4f4f4] hover:bg-white text-[#111111] px-6 py-3 rounded-full font-mono text-xs font-bold uppercase tracking-wider shrink-0 self-start lg:self-auto transition-colors cursor-pointer"
             >
               {cta.text}
