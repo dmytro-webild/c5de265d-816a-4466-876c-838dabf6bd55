@@ -31,8 +31,8 @@ export default function Layout() {
               href: "#faq"
             }
           ]}
-          contactLabel="customerservice@meclin.store"
-          contactHref="mailto:customerservice@meclin.store"
+          contactLabel="hello@meclinuae.com"
+          contactHref="mailto:hello@meclinuae.com"
           socials={[
             {
               label: "Instagram",
@@ -73,7 +73,7 @@ export default function Layout() {
           ]}
           message="Make it easy for customers to choose you,"
           messageMuted="whether you run a local restaurant, café, salon, clinic or service business in Dubai & UAE."
-          email="customerservice@meclin.store"
+          email="hello@meclinuae.com"
           newsletterTitle="Get local web tips"
           newsletterDescription="Practical insights on converting online visitors into booked calls and direct visits."
           submitText="Subscribe"
