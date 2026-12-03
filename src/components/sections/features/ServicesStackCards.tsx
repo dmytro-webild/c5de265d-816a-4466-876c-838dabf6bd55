@@ -13,6 +13,7 @@ const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 const cardBgs = [
+  "bg-[#111111] text-[#f4f4f4] border-white/18",
   "bg-[#1c1c1c] text-[#f4f4f4] border-white/18",
   "bg-[#262626] text-[#f4f4f4] border-white/20",
   "bg-[#d6d6d6] text-[#111111] border-black/20",
@@ -33,9 +34,34 @@ type ServicesStackCardsProps = {
 };
 
 const defaultItems: Service[] = [
-  { title: "Custom & Mobile Design", description: "Tailored visual design and mobile-friendly layouts built for fast-loading performance on all smartphones.", tags: ["Custom Design", "Mobile First", "Fast Loading"] },
-  { title: "Local Search & Discovery", description: "Basic search setup, Google Maps directions, and direct links to your existing Google customer reviews.", tags: ["Google Maps", "Basic Search Setup", "Reviews Link"] },
-  { title: "Direct Conversion Actions", description: "Prominent WhatsApp chat buttons, tap-to-call actions, and connections to booking or ordering platforms where suitable.", tags: ["WhatsApp", "Tap-To-Call", "Bookings"] },
+  {
+    title: "Conversion-Focused Design",
+    description: "Layouts built around one goal: turning visitors into bookings and calls.",
+    tags: ["Custom Design", "Mobile First", "High Conversion"],
+    imageSrc: "https://img.b2bpic.net/free-photo/front-view-delicious-pie-with-strawberries-macarons-cup-tea-blue-surface-cake-biscuit-sweet-candy-pie-cookie_140725-66726.jpg",
+    imageAlt: "Conversion focused design preview"
+  },
+  {
+    title: "Local Search & Discovery",
+    description: "Search setup, Google Maps directions, direct links to Google reviews.",
+    tags: ["GOOGLE MAPS", "SEARCH SETUP", "REVIEWS LINK"],
+    imageSrc: "https://img.b2bpic.net/free-photo/we-re-back-now-open-cafe-sign-after-covid-19-pandemic_53876-165460.jpg",
+    imageAlt: "Local search and map directions preview"
+  },
+  {
+    title: "Direct Conversion Actions",
+    description: "Click-to-call, WhatsApp, booking forms on every page.",
+    tags: ["Click-to-Call", "WhatsApp", "Booking Forms"],
+    imageSrc: "https://img.b2bpic.net/free-photo/high-angle-hands-holding-smartphone_23-2150671567.jpg",
+    imageAlt: "Direct WhatsApp and call actions"
+  },
+  {
+    title: "Launch & Support",
+    description: "Fast delivery, hosting setup, ongoing small updates.",
+    tags: ["Fast Delivery", "Hosting Setup", "Ongoing Support"],
+    imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg?_wi=2",
+    imageAlt: "Launch and ongoing support"
+  }
 ];
 
 type CardProps = { item: Service; index: number; last: boolean; reduce: boolean };
@@ -56,7 +82,7 @@ const ServiceCard = ({ item, index, last, reduce }: CardProps) => {
     shown: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: kit.base, ease: kit.ease, delay } }),
   };
   const step = Math.min(index, 6);
-  const isLight = index === 2;
+  const isLight = index === 3;
 
   return (
     <>
