@@ -1,4 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
 import { clsx, type ClassValue } from "clsx";
@@ -20,21 +22,18 @@ type ProcessMaskStepsProps = {
   className?: string;
 };
 
-const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&w=1200`;
-
 const defaultItems: Step[] = [
-  { title: "Listen", description: "We start with conversations, not slides, to find what makes you different.", imageSrc: photo(3184465) },
-  { title: "Shape", description: "Ideas turn into sketches, systems and a clear direction you can react to.", imageSrc: photo(4219134) },
-  { title: "Build", description: "We design and ship every piece, from the mark to the live website.", imageSrc: photo(1181467) },
-  { title: "Launch", description: "We go live together and stay close while it finds its feet.", imageSrc: photo(3184291) },
+  { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-with-graphic-tablet_23-2148989936.jpg" },
+  { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://img.b2bpic.net/free-photo/close-up-hand-writing-map_23-2148666276.jpg" },
+  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg" },
+  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg" },
 ];
 
-const TINTS = ["bg-tint-1", "bg-tint-2", "bg-tint-3"];
+const MONO_BGS = ["bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#262626] text-[#f4f4f4] border-white/20", "bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#d6d6d6] text-[#111111] border-black/20"];
 
-const ProcessMaskSteps = ({ label = "Process", title = "How we work", description, items = defaultItems, ariaLabel, className }: ProcessMaskStepsProps) => {
+const ProcessMaskSteps = ({ label = "Process", title = "From first call to live website", description = "MECLIN confirms the exact scope, deliverable list, and timeline in writing before starting.", items = defaultItems, ariaLabel, className }: ProcessMaskStepsProps) => {
   const reduce = useReducedMotion() ?? false;
   const kit = useKitMotion();
-  const words = title ? title.split(/\s+/) : [];
   const sceneRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const lenis = useLenis();
@@ -89,49 +88,45 @@ const ProcessMaskSteps = ({ label = "Process", title = "How we work", descriptio
   if (!items.length) return null;
 
   return (
-    <section aria-label={ariaLabel ?? title ?? label ?? "Process"} className={cn("relative overflow-x-clip bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-[clamp(2.5rem,5vw,5rem)]">
+    <section id="process-mask-steps" aria-label={ariaLabel ?? title ?? label ?? "Process"} className={cn("relative overflow-x-clip bg-[#000000] py-20 lg:py-28 text-[#f4f4f4] border-b border-white/20", className)}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div className="lg:relative">
-          <div className="flex flex-col gap-[clamp(1rem,1.6vw,1.5rem)] lg:sticky lg:top-[clamp(6rem,9vw,8rem)]">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-32">
             {title && (
-              <h2 className="max-w-[12em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]">
-                {words.map((word, i) => (
-                  <Fragment key={i}>
-                    <motion.div {...rise(0.05 + i * 0.04)} className="inline-block">
-                      {word}
-                    </motion.div>
-                    {i < words.length - 1 && " "}
-                  </Fragment>
-                ))}
+              <h2 className="font-archivo text-3xl sm:text-5xl lg:text-5xl font-bold uppercase tracking-tight text-[#f4f4f4]">
+                {title}
               </h2>
             )}
+
             {description && (
-              <motion.p {...rise(0.2)} className="max-w-[30em] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+              <motion.p {...rise(0.2)} className="text-base sm:text-lg font-mono text-[#6f6f6f] leading-relaxed">
                 {description}
               </motion.p>
             )}
-            <motion.ol {...rise(0.25)} className="mt-[clamp(1rem,2vw,2rem)] hidden flex-col border-t border-border lg:flex">
+
+            <motion.ol {...rise(0.25)} className="mt-8 hidden flex-col border-t border-white/15 lg:flex">
               {items.map((item, index) => (
-                <li key={index} className="border-b border-border">
+                <li key={index} className="border-b border-white/15">
                   <button
                     type="button"
                     aria-current={index === active ? "step" : undefined}
                     onClick={() => select(index)}
-                    className="flex w-full cursor-pointer items-center gap-[clamp(0.875rem,1.4vw,1.25rem)] py-[clamp(0.75rem,1.2vw,1rem)] text-left"
+                    className="flex w-full cursor-pointer items-center gap-4 py-4 text-left"
                   >
                     <p
                       aria-hidden="true"
                       className={cn(
-                        "flex size-[2.25em] shrink-0 items-center justify-center rounded-full border text-[length:var(--text-label)] font-medium leading-none tabular-nums transition-colors duration-300",
-                        index === active ? cn("border-transparent text-deep", TINTS[index % TINTS.length]) : "border-border text-muted-foreground",
+                        "flex size-9 shrink-0 items-center justify-center rounded-full border text-xs font-mono font-bold leading-none tabular-nums transition-colors duration-300",
+                        index === active ? "border-white bg-white text-black" : "border-white/20 text-[#6f6f6f]",
                       )}
                     >
-                      {String(index + 1).padStart(2, "0")}
+                      0{index + 1}
                     </p>
-                    <p className={cn("text-[length:var(--text-h3)] font-normal leading-[1.1] tracking-[var(--heading-tracking)] transition-colors duration-300", index === active ? "text-foreground" : "text-muted-foreground")}>
+                    <p className={cn("font-archivo text-xl font-bold uppercase tracking-tight transition-colors duration-300", index === active ? "text-white" : "text-[#6f6f6f]")}>
                       {item.title}
                     </p>
                   </button>
+
                   {item.description && (
                     <div
                       aria-hidden={index !== active}
@@ -141,7 +136,7 @@ const ProcessMaskSteps = ({ label = "Process", title = "How we work", descriptio
                       )}
                     >
                       <div className="min-h-0 overflow-hidden">
-                        <p className="w-[min(100%,26rem)] pb-[clamp(0.875rem,1.4vw,1.25rem)] pl-[calc(2.25*var(--text-label)+clamp(0.875rem,1.4vw,1.25rem))] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
+                        <p className="pb-4 pl-13 text-xs sm:text-sm font-mono leading-relaxed text-[#6f6f6f]">
                           {item.description}
                         </p>
                       </div>
@@ -156,22 +151,22 @@ const ProcessMaskSteps = ({ label = "Process", title = "How we work", descriptio
         <div ref={sceneRef}>
           <StickyChapters
             images={items.map((item) => ({ imageSrc: item.imageSrc ?? "", imageAlt: item.imageAlt ?? item.title }))}
-            className="w-full px-0 py-[clamp(2rem,6vw,6rem)]"
-            chapterClassName="aspect-auto rounded-[var(--radius-card)]"
+            className="w-full px-0 py-8"
+            chapterClassName="aspect-auto rounded-2xl"
             renderChapter={(index) => {
               const item = items[index];
               return (
-                <div data-step={index} className={cn("flex flex-col gap-[clamp(0.875rem,1.4vw,1.25rem)] p-[clamp(0.5rem,1vw,0.875rem)]", TINTS[index % TINTS.length])}>
+                <div data-step={index} className={cn("flex flex-col gap-4 p-4 rounded-2xl border shadow-xl", MONO_BGS[index % MONO_BGS.length])}>
                   {item.imageSrc && (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[max(0px,calc(var(--radius-card)-clamp(0.5rem,1vw,0.875rem)))] lg:aspect-[5/4]">
-                      <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover" />
+                    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-[5/4] bg-black">
+                      <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover grayscale contrast-125" />
                     </div>
                   )}
-                  <h3 className="px-[clamp(0.25rem,0.8vw,0.75rem)] text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere] lg:hidden">
+                  <h3 className="font-archivo text-xl font-bold uppercase tracking-tight lg:hidden">
                     {item.title}
                   </h3>
                   {item.description && (
-                    <p className="-mt-[clamp(0.5rem,1vw,0.75rem)] px-[clamp(0.25rem,0.8vw,0.75rem)] pb-[clamp(0.25rem,0.8vw,0.75rem)] text-[length:var(--text-body)] leading-[1.5] opacity-75 lg:hidden">
+                    <p className="text-xs font-mono text-[#6f6f6f] leading-relaxed lg:hidden">
                       {item.description}
                     </p>
                   )}

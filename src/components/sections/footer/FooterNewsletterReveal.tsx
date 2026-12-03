@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -31,22 +30,21 @@ type FooterNewsletterRevealProps = {
 };
 
 const FooterNewsletterReveal = ({
-  brand = "Studio",
-  logoSrc,
+  brand = "MECLIN",
   socials = [],
-  message = "We would love to hear from you,",
-  messageMuted = "whether you have a project in mind or just want to say hi.",
+  message = "Make it easy for customers to choose you,",
+  messageMuted = "whether you run a local restaurant, café, salon, clinic or service business in Dubai & UAE.",
   email = "customerservice@meclin.store",
-  newsletterTitle = "Join our newsletter",
-  newsletterDescription = "A monthly note on design, type and the work.",
-  namePlaceholder = "Name",
-  emailPlaceholder = "Email",
-  submitText = "Send",
-  successText = "Thanks, you are on the list.",
+  newsletterTitle = "Get local web insights",
+  newsletterDescription = "Practical advice on turning online searches into booked calls and direct visits in Dubai.",
+  namePlaceholder = "Your name",
+  emailPlaceholder = "Business email",
+  submitText = "Subscribe",
+  successText = "Thank you. You are on the list.",
   onSubscribe,
   links = [],
   privacyHref = "#privacy-notice",
-  copyright,
+  copyright = "© 2026 MECLIN.",
   ariaLabel,
   className,
 }: FooterNewsletterRevealProps) => {
@@ -57,8 +55,7 @@ const FooterNewsletterReveal = ({
   const hidden = { opacity: 0, y: kit.distance };
   const shown = { opacity: 1, y: 0 };
 
-  // Keep unconfigured links hidden per requirements
-  const activeSocials = socials.filter((s) => s.href && s.href !== "#" && s.href !== "");
+  const activeSocials = socials.filter((s) => s.href && s.href !== "");
   const activeLinks = links.filter((l) => l.href && l.href !== "");
 
   const onSend = (e: React.FormEvent<HTMLFormElement>) => {
@@ -69,20 +66,21 @@ const FooterNewsletterReveal = ({
   };
 
   return (
-    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative overflow-hidden bg-[#1B1D1A] text-[#FAF9F5]", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col pt-[clamp(2rem,4vw,3rem)]">
-        <div className="flex items-start justify-between gap-6">
-          {logoSrc ? (
-            <Media src={logoSrc} alt={brand} loading="lazy" decoding="async" className="h-10 w-auto" />
-          ) : (
-            <p className="text-[length:var(--text-h3)] leading-none tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]">{brand}</p>
-          )}
+    <footer aria-label={ariaLabel ?? `${brand} footer`} className={cn("relative overflow-hidden bg-[#000000] text-[#f4f4f4] pt-16 pb-8 border-t border-white/20", className)}>
+      <div className="mx-auto flex w-[var(--container)] flex-col">
+        
+        {/* Top bar: Brand emblem & Socials */}
+        <div className="flex items-center justify-between border-b border-white/15 pb-8">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center justify-center w-8 h-8 rounded bg-[#f4f4f4] text-[#111111] font-archivo font-extrabold text-sm">M</span>
+            <span className="font-archivo font-bold text-2xl tracking-tight uppercase">{brand}</span>
+          </div>
+
           {activeSocials.length > 0 && (
-            <ul className="flex flex-wrap justify-end gap-x-3 gap-y-1 text-[length:var(--text-small)] font-medium leading-[1.2]">
+            <ul className="flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-[#6f6f6f]">
               {activeSocials.map((social, index) => (
-                <li key={index} className="flex items-center gap-3">
-                  {index > 0 && <p aria-hidden="true" className="text-muted-foreground">/</p>}
-                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
+                <li key={index}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#f4f4f4] transition-colors">
                     {social.text}
                   </a>
                 </li>
@@ -91,80 +89,109 @@ const FooterNewsletterReveal = ({
           )}
         </div>
 
-        <div className="mt-[clamp(2rem,5vw,4rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-14 lg:grid-cols-12">
-          <div className="flex min-w-0 flex-col gap-[clamp(2rem,4vw,3.5rem)] lg:col-span-6 xl:col-span-5">
+        {/* Content grid */}
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12 items-start">
+          <div className="flex flex-col gap-6 lg:col-span-6 xl:col-span-6">
             <motion.div
               initial={reduce ? false : hidden}
               whileInView={shown}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease }}
-              className="max-w-[18em] text-balance text-[length:var(--text-h3)] leading-[1.15] tracking-[-0.02em] [font-family:var(--font-heading)]"
+              className="max-w-xl text-2xl sm:text-3xl font-archivo font-medium tracking-tight text-[#f4f4f4] leading-snug"
             >
-              <div className="inline">{message}</div>
-              {messageMuted && <> <div className="inline not-italic text-muted-foreground">{messageMuted}</div></>}
+              <span>{message}</span>{" "}
+              <span className="text-[#6f6f6f]">{messageMuted}</span>
             </motion.div>
+            
             {email && (
               <motion.a
                 href={`mailto:${email}`}
                 initial={reduce ? false : hidden}
                 whileInView={shown}
-                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                viewport={{ once: true }}
                 transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                className="btn-link w-fit text-[length:var(--text-h3)] text-card-foreground [overflow-wrap:anywhere]"
+                className="font-mono text-lg text-[#f4f4f4] hover:underline underline-offset-4 w-fit"
               >
                 {email}
               </motion.a>
             )}
           </div>
 
-          <div className="flex min-w-0 flex-col lg:col-span-6 xl:col-span-5 xl:col-start-8">
-            <motion.h2
+          <div className="flex flex-col lg:col-span-6 xl:col-span-5 xl:col-start-8 bg-[#1c1c1c] p-6 sm:p-8 rounded-2xl border border-white/15">
+            <motion.h3
               initial={reduce ? false : hidden}
               whileInView={shown}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              viewport={{ once: true }}
               transition={{ duration: kit.base, ease: kit.ease, delay: 0.05 }}
-              className="max-w-[8em] text-balance text-[length:var(--text-h1)] leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+              className="font-archivo text-xl sm:text-2xl font-bold uppercase tracking-tight text-[#f4f4f4]"
             >
               {newsletterTitle}
-            </motion.h2>
-            {newsletterDescription && <p className="mt-3 text-[length:var(--text-small)] font-medium leading-[1.4] text-muted-foreground">{newsletterDescription}</p>}
+            </motion.h3>
+            
+            {newsletterDescription && (
+              <p className="mt-2 text-xs font-mono text-[#6f6f6f] leading-relaxed">
+                {newsletterDescription}
+              </p>
+            )}
+
             {sent ? (
-              <p role="status" className="mt-8 text-[length:var(--text-body-lg)] leading-[1.35]">{successText}</p>
+              <div role="status" className="mt-6 p-4 rounded-lg bg-[#262626] border border-white/20 text-sm font-mono text-[#f4f4f4]">
+                {successText}
+              </div>
             ) : (
               <form onSubmit={onSend} className="mt-6 flex flex-col gap-4">
-                <label htmlFor={`${uid}-name`} className="sr-only">{namePlaceholder}</label>
-                <input id={`${uid}-name`} name="name" autoComplete="name" placeholder={namePlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <label htmlFor={`${uid}-email`} className="sr-only">{emailPlaceholder}</label>
-                <input id={`${uid}-email`} required type="email" name="email" autoComplete="email" placeholder={emailPlaceholder} className="w-full min-w-0 border-b border-foreground/40 bg-transparent py-3 text-[length:var(--text-body)] outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground" />
-                <button type="submit" className="btn-primary mt-2 w-full uppercase">
-                  <p className="btn-label">{submitText}</p>
+                <input
+                  id={`${uid}-name`}
+                  name="name"
+                  placeholder={namePlaceholder}
+                  className="w-full bg-[#262626] border border-white/20 rounded-lg px-4 py-3 text-sm font-mono text-[#f4f4f4] outline-none focus:border-white transition-colors placeholder:text-[#6f6f6f]"
+                />
+                <input
+                  id={`${uid}-email`}
+                  required
+                  type="email"
+                  name="email"
+                  placeholder={emailPlaceholder}
+                  className="w-full bg-[#262626] border border-white/20 rounded-lg px-4 py-3 text-sm font-mono text-[#f4f4f4] outline-none focus:border-white transition-colors placeholder:text-[#6f6f6f]"
+                />
+                <button type="submit" className="btn-primary-white py-3 font-mono text-xs uppercase tracking-wider">
+                  {submitText}
                 </button>
               </form>
             )}
           </div>
         </div>
 
-        <div className="mt-[clamp(4rem,9vw,8rem)] flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[length:var(--text-body)]">
+        {/* Navigation & copyright */}
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-white/15 pt-8">
+          <nav aria-label="Footer Navigation">
+            <ul className="flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-wider text-[#6f6f6f]">
               {activeLinks.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="whitespace-nowrap transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
+                  <a href={link.href} className="hover:text-[#f4f4f4] transition-colors">
                     {link.text}
                   </a>
                 </li>
               ))}
               {privacyHref && (
                 <li>
-                  <a href={privacyHref} className="whitespace-nowrap text-muted-foreground transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
+                  <a href={privacyHref} className="hover:text-[#f4f4f4] transition-colors">
                     Privacy Policy
                   </a>
                 </li>
               )}
             </ul>
           </nav>
-          <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright ?? `© ${new Date().getFullYear()} ${brand}`}</p>
+          <p className="text-xs font-mono text-[#6f6f6f]">{copyright}</p>
         </div>
+
+        {/* GIANT FOOTER WORDMARK */}
+        <div className="mt-12 select-none overflow-hidden text-center">
+          <h2 className="font-archivo text-[15vw] sm:text-[17vw] leading-none font-black tracking-tighter text-[#1c1c1c] uppercase hover:text-[#262626] transition-colors duration-500">
+            {brand}
+          </h2>
+        </div>
+
       </div>
     </footer>
   );

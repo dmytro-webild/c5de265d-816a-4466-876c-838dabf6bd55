@@ -1,8 +1,11 @@
+"use client";
+
 import { motion, useReducedMotion } from "motion/react";
 import { Utensils, Coffee, Stethoscope, Wrench, Scissors, Dumbbell, Store, ArrowUpRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import TiltCard from "@/components/ui/TiltCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -86,8 +89,8 @@ export default function IndustriesSection({
   const kit = useKitMotion();
 
   const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: "1.5rem" },
-    whileInView: { opacity: 1, y: 0 },
+    initial: reduce ? false : { opacity: 0, y: "1.75rem", scale: 0.95 },
+    whileInView: { opacity: 1, y: 0, scale: 1 },
     viewport: { once: true, margin: "0px 0px -10% 0px" },
     transition: { duration: kit.base, ease: kit.ease, delay }
   });
@@ -95,21 +98,21 @@ export default function IndustriesSection({
   return (
     <section
       aria-label={ariaLabel ?? title}
-      className={cn("relative bg-background py-[var(--section-space)] text-foreground border-b border-border", className)}
+      className={cn("relative bg-[#000000] py-20 lg:py-28 text-[#f4f4f4] border-b border-white/20", className)}
     >
       <div className="mx-auto w-[var(--container)]">
         {/* Header */}
-        <div className="mb-[clamp(2.5rem,5vw,4rem)] text-center max-w-3xl mx-auto">
+        <div className="mb-16 text-center max-w-3xl mx-auto">
           <motion.h2
             {...rise(0.08)}
-            className="text-[length:var(--text-h1)] font-normal leading-[var(--heading-leading)] tracking-[var(--heading-tracking)] text-balance"
+            className="font-archivo text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-[#f4f4f4]"
           >
             {title}
           </motion.h2>
           {description && (
             <motion.p
               {...rise(0.16)}
-              className="mt-4 text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground text-balance"
+              className="mt-4 text-base sm:text-lg text-[#6f6f6f] leading-relaxed max-w-2xl mx-auto"
             >
               {description}
             </motion.p>
@@ -119,42 +122,68 @@ export default function IndustriesSection({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {industries.map((item, index) => {
             const Icon = item.icon;
+            // Alternating card styles for editorial look: 1c1c1c, 262626, and one light card d6d6d6
+            const isLightCard = index === 2 || index === 5;
+            const cardBgClass = isLightCard
+              ? "bg-[#d6d6d6] text-[#111111] border-black/20"
+              : index % 2 === 0
+              ? "bg-[#1c1c1c] text-[#f4f4f4] border-white/18"
+              : "bg-[#262626] text-[#f4f4f4] border-white/20";
+
             return (
               <motion.div
                 key={index}
                 {...rise(0.1 + index * 0.05)}
-                className={cn(
-                  "group relative flex flex-col justify-between rounded-[var(--radius-card)] bg-card p-6 md:p-8 transition-all duration-300 hover:shadow-lg border border-border/50 hover:border-primary/20",
-                  index === industries.length - 1 && "md:col-span-2 lg:col-span-3 bg-tint-2/20"
-                )}
+                className={cn(index === industries.length - 1 && "md:col-span-2 lg:col-span-3")}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-4 mb-6">
-                    <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                      <Icon className="size-6 stroke-[1.75]" />
+                <TiltCard maxTilt={8} className="h-full rounded-2xl">
+                  <div
+                    className={cn(
+                      "group relative flex flex-col justify-between rounded-2xl p-6 md:p-8 transition-all duration-300 border h-full",
+                      cardBgClass
+                    )}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <div className={cn(
+                          "flex size-12 items-center justify-center rounded-xl",
+                          isLightCard ? "bg-[#111111] text-[#f4f4f4]" : "bg-[#f4f4f4] text-[#111111]"
+                        )}>
+                          <Icon className="size-6 stroke-[1.75]" />
+                        </div>
+                        <span className={cn(
+                          "rounded-full px-3 py-1 text-xs font-mono uppercase border",
+                          isLightCard ? "bg-black/10 border-black/20 text-[#111111]" : "bg-white/10 border-white/20 text-[#f4f4f4]"
+                        )}>
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="font-archivo text-xl font-bold uppercase tracking-tight mb-2">
+                        {item.title}
+                      </h3>
+                      
+                      <div className={cn(
+                        "inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded-md mb-4 border",
+                        isLightCard ? "bg-black/10 text-[#111111] border-black/20" : "bg-white/10 text-white border-white/20"
+                      )}>
+                        <span>{item.action}</span>
+                      </div>
+
+                      <p className={cn("text-xs sm:text-sm font-mono leading-relaxed", isLightCard ? "text-[#333333]" : "text-[#6f6f6f]")}>
+                        {item.description}
+                      </p>
                     </div>
-                    <span className="rounded-full bg-background/80 border border-border px-3 py-1 text-xs font-mono text-muted-foreground">
-                      {item.badge}
-                    </span>
+
+                    <div className={cn(
+                      "mt-6 pt-4 border-t flex items-center justify-between text-xs font-mono transition-colors",
+                      isLightCard ? "border-black/15 text-[#333333]" : "border-white/15 text-[#6f6f6f] group-hover:text-white"
+                    )}>
+                      <span>Optimized journey</span>
+                      <ArrowUpRight className="size-4 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
                   </div>
-
-                  <h3 className="text-[length:var(--text-h3)] font-medium leading-[1.2] text-foreground mb-2">
-                    {item.title}
-                  </h3>
-                  
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono text-accent-foreground font-semibold bg-accent/20 px-2.5 py-1 rounded-md mb-3">
-                    <span>{item.action}</span>
-                  </div>
-
-                  <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs font-mono text-muted-foreground group-hover:text-foreground transition-colors">
-                  <span>Optimized journey</span>
-                  <ArrowUpRight className="size-4 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
+                </TiltCard>
               </motion.div>
             );
           })}
