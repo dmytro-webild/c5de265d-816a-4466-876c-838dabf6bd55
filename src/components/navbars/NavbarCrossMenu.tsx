@@ -42,6 +42,7 @@ const NavbarCrossMenu = ({
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const [open, setOpen] = useState(false);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
@@ -61,8 +62,9 @@ const NavbarCrossMenu = ({
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[80] bg-[#dadada]/90 backdrop-blur-md border-b border-black/15 transition-colors duration-300">
-        <div className="mx-auto flex h-[4.5rem] w-[var(--container)] items-center justify-between">
+      <header className="fixed top-0 inset-x-0 z-[80] py-3.5 transition-colors duration-300 pointer-events-none">
+        <div className="mx-auto flex h-12 w-[min(100%-2*var(--gutter),var(--max-w))] items-center justify-between pointer-events-auto">
+          {/* Brand Logo */}
           <a
             ref={logoRef}
             href="#"
@@ -70,36 +72,56 @@ const NavbarCrossMenu = ({
             data-nav-chrome
             className={`flex items-center gap-2.5 transition-colors duration-500 ${open ? "text-[#f4f4f4]" : "text-[#111111]"}`}
           >
-            <motion.div {...intro(0)} className="flex items-center gap-2">
-              <span className="flex items-center justify-center w-7 h-7 rounded bg-[#111111] text-[#dadada] font-archivo font-black text-xs">M</span>
-              <span className="font-archivo font-extrabold text-2xl tracking-tighter uppercase">{brand}</span>
+            <motion.div {...intro(0)} className="flex items-center gap-2 bg-[#dadada]/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/15 shadow-sm">
+              <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#111111] text-[#dadada] font-archivo font-black text-[10px]">M</span>
+              <span className="font-archivo font-extrabold text-base tracking-tighter uppercase">{brand}</span>
             </motion.div>
           </a>
 
-          {/* Desktop Navigation Links & Booking CTA */}
-          <div className="hidden md:flex items-center gap-7">
-            <nav aria-label="Desktop Main Navigation">
-              <ul className="flex items-center gap-6 text-xs font-mono font-medium tracking-wide uppercase">
-                {navItems.map((item, i) => (
-                  <li key={`${i}-${item.href}`}>
-                    <a
-                      href={item.href}
-                      className="text-[#111111]/80 hover:text-[#111111] hover:underline underline-offset-4 transition-colors duration-200"
-                    >
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
+          {/* Desktop Segmented Pill Navigation */}
+          <div className="hidden md:flex items-center gap-2">
+            <nav aria-label="Desktop Main Navigation" className="bg-white/90 backdrop-blur-md p-1 rounded-full border border-black/15 shadow-sm">
+              <ul className="flex items-center gap-0.5 text-xs font-mono font-medium tracking-wide uppercase relative">
+                {navItems.map((item, i) => {
+                  const isHovered = hoveredIdx === i;
+                  return (
+                    <li key={`${i}-${item.href}`} className="relative">
+                      <a
+                        href={item.href}
+                        onMouseEnter={() => setHoveredIdx(i)}
+                        onMouseLeave={() => setHoveredIdx(hoveredIdx)}
+                        className={`relative z-10 block px-4 py-1.5 rounded-full transition-colors duration-200 ${
+                          isHovered ? "text-white font-bold" : "text-[#111111]/80 hover:text-[#111111]"
+                        }`}
+                      >
+                        {item.name}
+                      </a>
+                      {isHovered && (
+                        <motion.div
+                          layoutId="navActivePill"
+                          className="absolute inset-0 bg-[#111111] rounded-full z-0"
+                          transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                        />
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
+          </div>
+
+          {/* Top Right Call CTA Button */}
+          <div className="hidden md:flex items-center">
             <a
               href="#contact-arch-window"
-              className="btn-primary py-2 px-5 text-xs font-mono uppercase tracking-wider"
+              className="bg-[#111111] hover:bg-black text-[#f4f4f4] py-2 px-5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm border border-black/20 flex items-center gap-1.5"
             >
-              Book 15-Min Call
+              <span>Book 15-Min Call</span>
+              <span className="text-sm">↗</span>
             </a>
           </div>
 
+          {/* Mobile Menu Button */}
           <button
             ref={menuRef}
             type="button"
@@ -107,11 +129,11 @@ const NavbarCrossMenu = ({
             aria-expanded={open}
             aria-label={open ? closeText : menuText}
             onClick={() => setOpen((value) => !value)}
-            className={`flex md:hidden size-[2.75rem] items-center justify-center transition-colors duration-500 ${open ? "text-[#f4f4f4]" : "text-[#111111]"}`}
+            className={`flex md:hidden size-[2.75rem] items-center justify-center rounded-full bg-[#dadada]/90 backdrop-blur-md border border-black/15 transition-colors duration-500 ${open ? "text-[#f4f4f4] bg-black" : "text-[#111111]"}`}
           >
             <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
               <div
-                className={`relative size-[2rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
+                className={`relative size-[1.5rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
               >
                 <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
                 <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
