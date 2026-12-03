@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { openCalModal } from "@/utils/cal";
 
 type NavItem = { name: string; href: string };
 type Social = { label: string; href: string };
@@ -110,36 +111,50 @@ const NavbarCrossMenu = ({
             </nav>
           </div>
 
-          {/* Top Right Call CTA Button */}
-          <div className="hidden md:flex items-center">
-            <a
-              href="#contact-arch-window"
-              className="bg-[#111111] hover:bg-black text-[#f4f4f4] py-2 px-5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm border border-black/20 flex items-center gap-1.5"
+          {/* Top Right Call CTA Buttons (Desktop + Mobile 40px Square) */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => openCalModal()}
+              data-cal-link="mouad-el-ismaili-dvkxhh/secret"
+              data-cal-namespace="secret"
+              className="hidden sm:flex bg-[#111111] hover:bg-black text-[#f4f4f4] py-2 px-5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all shadow-sm border border-black/20 items-center gap-1.5 cursor-pointer"
             >
               <span>Book 15-Min Call</span>
               <span className="text-sm">↗</span>
-            </a>
-          </div>
+            </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            ref={menuRef}
-            type="button"
-            data-nav-chrome
-            aria-expanded={open}
-            aria-label={open ? closeText : menuText}
-            onClick={() => setOpen((value) => !value)}
-            className={`flex md:hidden size-[2.75rem] items-center justify-center rounded-full bg-[#dadada]/90 backdrop-blur-md border border-black/15 transition-colors duration-500 ${open ? "text-[#f4f4f4] bg-black" : "text-[#111111]"}`}
-          >
-            <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
-              <div
-                className={`relative size-[1.5rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
-              >
-                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
-                <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
-              </div>
-            </motion.div>
-          </button>
+            <button
+              type="button"
+              onClick={() => openCalModal()}
+              data-cal-link="mouad-el-ismaili-dvkxhh/secret"
+              data-cal-namespace="secret"
+              aria-label="Book 15-Min Call"
+              className="flex sm:hidden size-[40px] items-center justify-center rounded-full bg-[#111111] text-white border border-black/20 cursor-pointer shadow-sm"
+            >
+              <span className="text-sm">↗</span>
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              ref={menuRef}
+              type="button"
+              data-nav-chrome
+              aria-expanded={open}
+              aria-label={open ? closeText : menuText}
+              onClick={() => setOpen((value) => !value)}
+              className={`flex md:hidden size-[2.75rem] items-center justify-center rounded-full bg-[#dadada]/90 backdrop-blur-md border border-black/15 transition-colors duration-500 ${open ? "text-[#f4f4f4] bg-black" : "text-[#111111]"}`}
+            >
+              <motion.div {...intro(0.08)} aria-hidden="true" className="flex items-center justify-center">
+                <div
+                  className={`relative size-[1.5rem] transition-transform duration-700 ease-[var(--ease-in-out)] motion-reduce:transition-none ${open ? "rotate-[135deg]" : "rotate-0"}`}
+                >
+                  <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-current" />
+                  <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-current" />
+                </div>
+              </motion.div>
+            </button>
+          </div>
         </div>
       </header>
 
