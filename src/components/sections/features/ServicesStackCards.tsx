@@ -39,21 +39,21 @@ const defaultItems: Service[] = [
     title: "Custom & Mobile Design",
     description: "Tailored visual design and mobile-friendly layouts built for fast-loading performance on all smartphones.",
     tags: ["Custom Design", "Mobile First", "Fast Loading"],
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707602-d34k2nkf.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707602-d34k2nkf.png?_wi=1",
     imageAlt: "Custom & Mobile Design preview"
   },
   {
     title: "Local Search & Discovery",
     description: "Basic search setup, Google Maps directions, and direct links to your existing Google customer reviews.",
     tags: ["Google Maps", "Basic Search Setup", "Reviews Link"],
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707604-t1xo9j3g.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707604-t1xo9j3g.png?_wi=1",
     imageAlt: "Local Search & Discovery preview"
   },
   {
     title: "Direct Conversion Actions",
     description: "Prominent WhatsApp chat buttons, tap-to-call actions, and connections to booking or ordering platforms where suitable.",
     tags: ["WhatsApp", "Tap-To-Call", "Bookings"],
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707605-j93icawq.png",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796326707605-j93icawq.png?_wi=1",
     imageAlt: "Direct Conversion Actions preview"
   },
   {
