@@ -23,10 +23,10 @@ type ProcessMaskStepsProps = {
 };
 
 const defaultItems: Step[] = [
-  { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-man-with-graphic-tablet_23-2148989936.jpg" },
-  { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://img.b2bpic.net/free-photo/close-up-hand-writing-map_23-2148666276.jpg" },
-  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://img.b2bpic.net/free-photo/young-guy-with-beard-works-cafe-freelancer-uses-laptop-does-project_1296-732.jpg?_wi=1" },
-  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://img.b2bpic.net/free-photo/pretty-woman-making-coffee-cafe_23-2147775855.jpg?_wi=1" },
+  { title: "1. Book a call", description: "We review how customers find you and what you want them to do during a focused 15-minute call.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565754-qfrbdqcr.png" },
+  { title: "2. We design", description: "You share your logo, photos, business details and any menu or services list while we craft your custom pages.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565755-dwo6gcv1.png" },
+  { title: "3. You approve", description: "Review the live draft directly on your phone, test every link, and share feedback before launch.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-rodeg253.png" },
+  { title: "4. We launch", description: "We test key links, connect your domain, and walk you through the site and its accounts with a full handover.", imageSrc: "https://storage.googleapis.com/webild/users/user_3DdEKU9fvHvUaJbmDWXRFOrBrhh/uploaded-1796332565756-czmyr6u7.png" },
 ];
 
 const MONO_BGS = ["bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#262626] text-[#f4f4f4] border-white/20", "bg-[#1c1c1c] text-[#f4f4f4] border-white/18", "bg-[#d6d6d6] text-[#111111] border-black/20"];
@@ -159,7 +159,7 @@ const ProcessMaskSteps = ({ label = "Process", title = "From first call to live 
                 <div data-step={index} className={cn("flex flex-col gap-4 p-4 rounded-2xl border shadow-xl", MONO_BGS[index % MONO_BGS.length])}>
                   {item.imageSrc && (
                     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl lg:aspect-[5/4] bg-black">
-                      <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover grayscale contrast-125" />
+                      <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 size-full object-cover object-center grayscale" />
                     </div>
                   )}
                   <h3 className="font-archivo text-xl font-bold uppercase tracking-tight lg:hidden">
