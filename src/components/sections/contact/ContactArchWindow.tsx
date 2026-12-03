@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -8,6 +8,7 @@ import { Calendar, MessageSquare, Mail, CheckCircle2, AlertCircle, ExternalLink,
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { MECLIN_CONFIG } from "@/config/meclin";
 import TiltCard from "@/components/ui/TiltCard";
+import { CAL_LINK, embedCalInline } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -51,7 +52,6 @@ const ContactArchWindow = ({
   title = "Book a free 15-minute website review",
   description = "Bring your website, Google Maps listing, or Instagram link. We will share one practical change to get more customer bookings.",
   email = MECLIN_CONFIG.contactEmail,
-  calendarUrl = MECLIN_CONFIG.calendarUrl,
   whatsAppNumber = MECLIN_CONFIG.whatsAppNumber,
   whatsAppMessage = MECLIN_CONFIG.whatsAppMessage,
   formDestinationUrl = MECLIN_CONFIG.formDestinationUrl,
@@ -65,12 +65,12 @@ const ContactArchWindow = ({
   ],
   submitText = "Book Your Free Call",
   successTitle = "Review request received",
-  successDescription = "We will contact you shortly via WhatsApp or phone to confirm your free 15-minute website review session.",
+  successDescription = "We will contact you shortly via WhatsApp or email to confirm your free 15-minute website review session.",
   onSubmit,
   ariaLabel,
   className,
 }: ContactArchWindowProps) => {
-  const [activeTab, setActiveTab] = useState<"form" | "calendar" | "whatsapp">("form");
+  const [activeTab, setActiveTab] = useState<"calendar" | "form" | "whatsapp">("calendar");
   const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     projectType: projectTypes[0] || "Restaurant or Café",
@@ -88,6 +88,12 @@ const ContactArchWindow = ({
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+
+  useEffect(() => {
+    if (activeTab === "calendar") {
+      embedCalInline("my-cal-inline-secret");
+    }
+  }, [activeTab]);
 
   const hidden = { opacity: 0, y: kit.distance };
   const shown = { opacity: 1, y: 0 };
@@ -167,22 +173,22 @@ const ContactArchWindow = ({
 
   const inputClass = (fieldName: string) =>
     cn(
-      "w-full min-w-0 rounded-lg border border-black/20 bg-[#ffffff] px-4 py-3 text-xs font-mono text-[#111111] placeholder:text-[#777777] focus:border-black transition-colors outline-none",
-      errors[fieldName] && "border-red-600"
+      "w-full min-w-0 rounded-lg border border-white/20 bg-[#111111] px-4 py-3 text-xs font-mono text-[#f4f4f4] placeholder:text-[#6f6f6f] focus:border-white transition-colors outline-none",
+      errors[fieldName] && "border-red-500"
     );
 
-  const labelClass = "text-xs font-mono uppercase tracking-wider text-[#111111]";
+  const labelClass = "text-xs font-mono uppercase tracking-wider text-[#f4f4f4]";
 
   const words = title.split(/\s+/).filter(Boolean);
 
   const heading = (
     <div className="flex min-w-0 flex-col gap-6">
-      <div className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-black/10 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-[#111111] w-fit">
-        <Sparkles className="h-3.5 w-3.5 text-black" />
+      <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 py-1 text-xs font-mono uppercase tracking-wider text-[#f4f4f4] w-fit">
+        <Sparkles className="h-3.5 w-3.5 text-white" />
         <span>Direct Access · Dubai &amp; UAE</span>
       </div>
 
-      <h2 aria-label={title} className="font-archivo text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#111111] leading-[0.98]">
+      <h2 aria-label={title} className="font-archivo text-3xl sm:text-5xl font-bold uppercase tracking-tight text-[#f4f4f4] leading-[0.98]">
         {words.map((word, i) => (
           <Fragment key={i}>
             <motion.div
@@ -206,19 +212,19 @@ const ContactArchWindow = ({
           whileInView={shown}
           viewport={{ once: true }}
           transition={{ duration: kit.base, ease: kit.ease, delay: 0.2 }}
-          className="text-xs sm:text-sm font-mono text-[#444444] leading-relaxed max-w-lg"
+          className="text-xs sm:text-sm font-mono text-[#6f6f6f] leading-relaxed max-w-lg"
         >
           {description}
         </motion.p>
       )}
 
-      <div className="flex flex-col gap-3 pt-2 font-mono text-xs text-[#111111]">
+      <div className="flex flex-col gap-3 pt-2 font-mono text-xs text-[#f4f4f4]">
         {email && (
           <a
             href={`mailto:${email}`}
             className="inline-flex items-center gap-2 hover:underline underline-offset-4 font-bold"
           >
-            <Mail className="h-4 w-4 text-black" />
+            <Mail className="h-4 w-4 text-white" />
             <span>{email}</span>
           </a>
         )}
@@ -229,27 +235,27 @@ const ContactArchWindow = ({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 hover:underline underline-offset-4 font-bold"
           >
-            <MessageSquare className="h-4 w-4 text-black" />
+            <MessageSquare className="h-4 w-4 text-white" />
             <span>WhatsApp: +{whatsAppNumber}</span>
           </a>
         )}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs font-mono text-[#444444]">
+      <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs font-mono text-[#6f6f6f]">
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-black flex-shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-white flex-shrink-0" />
           <span>No commitment or sales pitch</span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-black flex-shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-white flex-shrink-0" />
           <span>Focused 15-minute breakdown</span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-black flex-shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-white flex-shrink-0" />
           <span>Tailored for Dubai &amp; UAE market</span>
         </div>
         <div className="flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 text-black flex-shrink-0" />
+          <CheckCircle2 className="h-4 w-4 text-white flex-shrink-0" />
           <span>Instant WhatsApp message option</span>
         </div>
       </div>
@@ -257,21 +263,33 @@ const ContactArchWindow = ({
   );
 
   return (
-    <section ref={ref} id="contact-arch-window" aria-label={ariaLabel ?? title} className={cn("relative bg-[#dadada] py-20 lg:py-28 text-[#111111] border-b border-black/15", className)}>
+    <section ref={ref} id="contact-arch-window" aria-label={ariaLabel ?? title} className={cn("relative bg-[#000000] py-20 lg:py-28 text-[#f4f4f4] border-b border-white/18", className)}>
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-5 xl:col-span-5">{heading}</div>
 
         <div className="lg:col-span-7 xl:col-span-7">
           <TiltCard maxTilt={5} className="rounded-2xl">
-            <div className="min-w-0 rounded-2xl border border-black/15 bg-white p-6 sm:p-8 shadow-2xl">
+            <div className="min-w-0 rounded-2xl border border-white/18 bg-[#1c1c1c] p-6 sm:p-8 shadow-2xl">
               {/* Action Tabs */}
-              <div className="flex border-b border-black/15 mb-6 font-mono text-xs uppercase tracking-wider">
+              <div className="flex border-b border-white/18 mb-6 font-mono text-xs uppercase tracking-wider">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("calendar")}
+                  className={cn(
+                    "flex-1 pb-3 font-bold transition-colors border-b-2 flex items-center justify-center gap-2 cursor-pointer",
+                    activeTab === "calendar" ? "border-white text-white" : "border-transparent text-[#6f6f6f] hover:text-white"
+                  )}
+                >
+                  <Calendar className="h-4 w-4" />
+                  <span>Calendar Embed</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setActiveTab("form")}
                   className={cn(
                     "flex-1 pb-3 font-bold transition-colors border-b-2 flex items-center justify-center gap-2 cursor-pointer",
-                    activeTab === "form" ? "border-black text-black" : "border-transparent text-[#777777] hover:text-black"
+                    activeTab === "form" ? "border-white text-white" : "border-transparent text-[#6f6f6f] hover:text-white"
                   )}
                 >
                   <Send className="h-4 w-4" />
@@ -283,29 +301,43 @@ const ContactArchWindow = ({
                   onClick={() => setActiveTab("whatsapp")}
                   className={cn(
                     "flex-1 pb-3 font-bold transition-colors border-b-2 flex items-center justify-center gap-2 cursor-pointer",
-                    activeTab === "whatsapp" ? "border-black text-black" : "border-transparent text-[#777777] hover:text-black"
+                    activeTab === "whatsapp" ? "border-white text-white" : "border-transparent text-[#6f6f6f] hover:text-white"
                   )}
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>WhatsApp Direct</span>
                 </button>
-
-                {calendarUrl && (
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab("calendar")}
-                    className={cn(
-                      "flex-1 pb-3 font-bold transition-colors border-b-2 flex items-center justify-center gap-2 cursor-pointer",
-                      activeTab === "calendar" ? "border-black text-black" : "border-transparent text-[#777777] hover:text-black"
-                    )}
-                  >
-                    <Calendar className="h-4 w-4" />
-                    <span>Calendar Embed</span>
-                  </button>
-                )}
               </div>
 
-              {/* TAB 1: CALLBACK FORM */}
+              {/* TAB 1: CALENDAR EMBED */}
+              {activeTab === "calendar" && (
+                <div className="flex flex-col space-y-4 font-mono">
+                  <div className="flex items-center justify-between text-xs text-[#6f6f6f]">
+                    <span>Select an available 15-minute time slot:</span>
+                    <a
+                      href={`https://cal.com/${CAL_LINK}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-[#f4f4f4] hover:underline"
+                    >
+                      <span>Open in new tab</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+
+                  <div className="relative min-h-[580px] w-full rounded-xl border border-white/18 bg-[#000000] overflow-hidden">
+                    <div
+                      id="my-cal-inline-secret"
+                      style={{ width: "100%", height: "100%", minHeight: "580px", overflow: "scroll" }}
+                      data-cal-link={CAL_LINK}
+                      data-cal-namespace="secret"
+                      data-cal-config='{"layout":"month_view","theme":"dark"}'
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 2: CALLBACK FORM */}
               {activeTab === "form" && (
                 <div>
                   {submissionState === "success" ? (
@@ -317,7 +349,7 @@ const ContactArchWindow = ({
                       <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center font-bold">
                         <CheckCircle2 className="h-10 w-10" />
                       </div>
-                      <h3 className="font-archivo text-2xl font-bold uppercase">{successTitle}</h3>
+                      <h3 className="font-archivo text-2xl font-bold uppercase text-[#f4f4f4]">{successTitle}</h3>
                       <p className="max-w-md text-xs font-mono text-[#6f6f6f] leading-relaxed">{successDescription}</p>
                       <button
                         type="button"
@@ -464,7 +496,7 @@ const ContactArchWindow = ({
                       <button
                         type="submit"
                         disabled={submissionState === "submitting"}
-                        className="btn-primary-white mt-2 w-full flex items-center justify-center gap-2 py-3.5 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer"
+                        className="bg-[#f4f4f4] hover:bg-white text-[#111111] mt-2 w-full flex items-center justify-center gap-2 py-3.5 text-xs font-mono font-bold uppercase tracking-wider rounded-lg transition-colors cursor-pointer"
                       >
                         {submissionState === "submitting" ? (
                           <>
@@ -486,7 +518,7 @@ const ContactArchWindow = ({
                 </div>
               )}
 
-              {/* TAB 2: WHATSAPP DIRECT */}
+              {/* TAB 3: WHATSAPP DIRECT */}
               {activeTab === "whatsapp" && (
                 <div className="flex flex-col items-center text-center py-6 px-2 space-y-6">
                   <div className="h-16 w-16 rounded-full bg-white text-black flex items-center justify-center">
@@ -511,7 +543,7 @@ const ContactArchWindow = ({
                     href={encodedWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full max-w-md btn-primary-white py-3.5 px-6 font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                    className="w-full max-w-md bg-[#f4f4f4] hover:bg-white text-[#111111] py-3.5 px-6 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 rounded-lg transition-colors"
                   >
                     <MessageSquare className="h-4 w-4 fill-current" />
                     <span>Open WhatsApp Chat</span>
@@ -521,33 +553,6 @@ const ContactArchWindow = ({
                   <p className="text-xs font-mono text-[#6f6f6f]">
                     Typically responds in under 15 minutes during UAE business hours (GST).
                   </p>
-                </div>
-              )}
-
-              {/* TAB 3: CALENDAR EMBED */}
-              {activeTab === "calendar" && calendarUrl && (
-                <div className="flex flex-col space-y-4 font-mono">
-                  <div className="flex items-center justify-between text-xs text-[#6f6f6f]">
-                    <span>Select an available 15-minute time slot:</span>
-                    <a
-                      href={calendarUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#f4f4f4] hover:underline"
-                    >
-                      <span>Open in new tab</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </div>
-
-                  <div className="relative min-h-[420px] w-full rounded-xl border border-white/18 bg-[#000000] overflow-hidden">
-                    <iframe
-                      src={calendarUrl}
-                      title="MECLIN Booking Calendar"
-                      className="h-[480px] w-full border-0"
-                      loading="lazy"
-                    />
-                  </div>
                 </div>
               )}
             </div>

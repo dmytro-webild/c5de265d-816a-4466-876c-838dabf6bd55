@@ -7,6 +7,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import TiltCard from "@/components/ui/TiltCard";
+import { openCalModal } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -258,17 +259,20 @@ export default function PackagesSection({
 
                       {/* Action Button */}
                       <div>
-                        <a
-                          href={tier.ctaHref}
+                        <button
+                          type="button"
+                          onClick={() => openCalModal()}
+                          data-cal-link="mouad-el-ismaili-dvkxhh/secret"
+                          data-cal-namespace="secret"
                           className={cn(
-                            "w-full text-center justify-center py-3.5 text-xs font-mono uppercase tracking-wider transition-all rounded-full font-bold flex items-center gap-2",
+                            "w-full text-center justify-center py-3.5 text-xs font-mono uppercase tracking-wider transition-all rounded-full font-bold flex items-center gap-2 cursor-pointer",
                             isFeatured
                               ? "bg-[#111111] text-white hover:bg-[#333333]"
                               : "bg-white text-black hover:bg-[#dadada]"
                           )}
                         >
                           {tier.ctaText}
-                        </a>
+                        </button>
                       </div>
                     </div>
                   </TiltCard>

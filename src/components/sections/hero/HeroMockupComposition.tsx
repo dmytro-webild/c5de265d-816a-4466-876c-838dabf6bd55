@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import Hero3dScene from "./Hero3dScene";
+import { openCalModal } from "@/utils/cal";
 
 export type HeroMockupCompositionProps = {
   eyebrow?: string;
@@ -20,7 +21,6 @@ export default function HeroMockupComposition({
   headline = "MAKE IT EASY TO CHOOSE YOU.",
   subheadline = "MECLIN builds websites for restaurants, cafés and local businesses. Give customers one place to see what you offer, find you and book or message you.",
   primaryCtaText = "Book a Free Call ↗",
-  primaryCtaHref = "#contact-arch-window",
   secondaryCtaText = "Explore the Demos →",
   secondaryCtaHref = "#interactive-portfolio",
   microcopy = "Free 15-minute call · No obligation",
@@ -95,12 +95,15 @@ export default function HeroMockupComposition({
               transition={{ duration: 0.6, delay: 0.3 }}
               className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-5"
             >
-              <a
-                href={primaryCtaHref}
-                className="bg-[#111111] hover:bg-black text-[#f4f4f4] py-3 px-6 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all text-center shadow-md border border-black/20"
+              <button
+                type="button"
+                onClick={() => openCalModal()}
+                data-cal-link="mouad-el-ismaili-dvkxhh/secret"
+                data-cal-namespace="secret"
+                className="bg-[#111111] hover:bg-black text-[#f4f4f4] py-3 px-6 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all text-center shadow-md border border-black/20 cursor-pointer"
               >
                 {primaryCtaText}
-              </a>
+              </button>
 
               <a
                 href={secondaryCtaHref}

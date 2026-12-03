@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { openCalModal } from "@/utils/cal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -144,9 +145,15 @@ const StatementDarkCta = ({
             className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
           >
             {primaryButton && (
-              <a href={primaryButton.href ?? "#"} className="bg-[#f4f4f4] hover:bg-white text-[#111111] py-4 px-8 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl hover:scale-105">
+              <button
+                type="button"
+                onClick={() => openCalModal()}
+                data-cal-link="mouad-el-ismaili-dvkxhh/secret"
+                data-cal-namespace="secret"
+                className="bg-[#f4f4f4] hover:bg-white text-[#111111] py-4 px-8 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-xl hover:scale-105 cursor-pointer"
+              >
                 <span>{primaryButton.text}</span>
-              </a>
+              </button>
             )}
             {secondaryButton && (
               <a href={secondaryButton.href ?? "#"} className="bg-transparent hover:bg-white/10 text-[#f4f4f4] border border-white/30 py-4 px-8 rounded-full font-mono text-xs font-bold uppercase tracking-wider transition-all">
